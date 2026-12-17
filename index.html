@@ -1,0 +1,3803 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="carbon">
+  <title>Зошит спостережень НУШ · Інформатика (2–4 класи)</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Shared semantic tokens */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --on-positive-container: #0e6027;
+      --warning: #b28600;
+      --warning-container: #fcf4d6;
+      --on-warning-container: #161616;
+      --error-container: #fff1f1;
+      --on-error-container: #750e13;
+      --focus: #0f62fe;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.125rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --subhead-size: clamp(1.03125rem, 0.98rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Typography helpers */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: 0;
+      margin: 0;
+    }
+    .headline strong { font-weight: 600; }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .sub-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .label-mono {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--on-surface-variant);
+    }
+
+    .helper-text {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Header & top workspace bar */
+    .top-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .brand-block {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .class-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+
+    .class-selector-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .scale-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Carbon Layers */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+    .layer-bordered {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+    }
+
+    /* Form Controls */
+    .field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .input, .select, .textarea {
+      background: var(--surface-container-low);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      padding: 0 var(--space-md);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .layer .input, .layer .select, .layer .textarea {
+      background: var(--background);
+    }
+    .select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .textarea {
+      padding: var(--space-sm) var(--space-md);
+      min-height: 140px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-weight: 400;
+      font-size: 0.9375rem;
+      line-height: 1.25;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--error);
+    }
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--error-container);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    /* Tags & Status Chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 26px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .tag-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag-positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    /* Tabs Navigation */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      border-bottom: var(--rule);
+      gap: 0;
+      scrollbar-width: thin;
+    }
+    .nav-tab {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      font-weight: 400;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-tab:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .nav-tab.is-active {
+      border-bottom: var(--indicator);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Sub-tabs (segmented control) */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .sub-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .sub-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Notification banner */
+    .notice-strip {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.9rem;
+    }
+    .notice-strip.is-success { border-left-color: var(--positive); }
+    .notice-strip.is-warning { border-left-color: var(--warning); }
+    .notice-strip.is-error { border-left-color: var(--error); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-tile.is-primary {
+      border-bottom: var(--indicator);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 1.875rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section Panels */
+    .view-section {
+      display: none;
+      gap: var(--space-lg);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .view-section.is-active {
+      display: grid;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    /* Level Badges & 1-Tap Buttons */
+    .lvl-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 28px;
+      padding: 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+    }
+    .lvl-badge.lvl-4 {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+    .lvl-badge.lvl-3 {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .lvl-badge.lvl-2 {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border-color: var(--warning);
+    }
+    .lvl-badge.lvl-1 {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+
+    .tap-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tap-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .tap-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .tap-btn:active {
+      transform: scale(0.96);
+    }
+    .tap-btn.is-selected.lvl-4 {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .tap-btn.is-selected.lvl-3 {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .tap-btn.is-selected.lvl-2 {
+      background: var(--warning);
+      color: var(--on-warning-container);
+      border-color: var(--warning);
+    }
+    .tap-btn.is-selected.lvl-1 {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .tap-btn-clear {
+      min-width: 44px;
+      min-height: 44px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobile 1-Tap Lesson Cards */
+    .mobile-grade-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .mobile-student-card {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .mobile-student-info {
+      display: grid;
+      gap: 2px;
+    }
+    .mobile-student-name {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* Data Table (Po-urochna grid & GR grid) */
+    .table-scroll {
+      overflow-x: auto;
+      border: var(--rule);
+      background: var(--background);
+      position: relative;
+    }
+    table.journal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    table.journal-table th,
+    table.journal-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--rule);
+      text-align: left;
+      vertical-align: middle;
+    }
+    table.journal-table thead th {
+      background: var(--surface-container-high);
+      font-weight: 600;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    table.journal-table tbody tr:nth-child(even) {
+      background: var(--surface-container-low);
+    }
+    table.journal-table tbody tr:hover {
+      background: var(--primary-container);
+    }
+    .sticky-col-name {
+      position: sticky;
+      left: 0;
+      background: var(--background);
+      z-index: 2;
+      border-right: var(--rule);
+      min-width: 185px;
+      max-width: 240px;
+    }
+    table.journal-table thead th.sticky-col-name {
+      background: var(--surface-container-high);
+      z-index: 3;
+    }
+    table.journal-table tbody tr:nth-child(even) td.sticky-col-name {
+      background: var(--surface-container-low);
+    }
+    table.journal-table tbody tr:hover td.sticky-col-name {
+      background: var(--primary-container);
+    }
+    .sticky-col-summary {
+      position: sticky;
+      right: 0;
+      background: var(--background);
+      z-index: 2;
+      border-left: var(--rule);
+      min-width: 112px;
+      text-align: center !important;
+    }
+    table.journal-table thead th.sticky-col-summary {
+      background: var(--surface-container-high);
+      z-index: 3;
+    }
+    table.journal-table tbody tr:nth-child(even) td.sticky-col-summary {
+      background: var(--surface-container-low);
+    }
+    table.journal-table tbody tr:hover td.sticky-col-summary {
+      background: var(--primary-container);
+    }
+
+    .lesson-th {
+      min-width: 96px;
+      max-width: 140px;
+      text-align: center !important;
+    }
+    .lesson-th-date {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      display: block;
+    }
+    .lesson-th-topic {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 120px;
+      margin: 0 auto;
+    }
+
+    .cell-btn {
+      width: 100%;
+      min-width: 54px;
+      min-height: 44px;
+      background: transparent;
+      border: 1px dashed transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+    }
+    .cell-btn:hover {
+      border-color: var(--primary);
+      background: var(--background);
+    }
+
+    /* Inline Floating / Embedded Cell Picker */
+    .quick-picker-bar {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Interactive Semester Calendar */
+    .calendar-layout {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .weekday-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .weekday-chip {
+      min-width: 46px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .weekday-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .cal-months-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .cal-month-card {
+      border: var(--rule);
+      background: var(--background);
+      padding: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .cal-month-title {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--rule);
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 2px;
+      text-align: center;
+    }
+    .cal-dow {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+      padding: 4px 0;
+    }
+    .cal-day {
+      min-height: 36px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-surface);
+    }
+    .cal-day:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .cal-day.is-out {
+      color: var(--outline);
+      opacity: 0.45;
+      cursor: default;
+    }
+    .cal-day.is-lesson {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+    .cal-day.is-holiday {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      text-decoration: line-through;
+    }
+
+    /* Two-column utility splits */
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Cards Grid (GR & Students) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Chart containers */
+    .chart-card {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .chart-box {
+      position: relative;
+      min-height: 300px;
+      width: 100%;
+    }
+
+    /* Printable A4 Sheet Preview */
+    .print-preview-wrap {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      border: var(--rule);
+      overflow-x: auto;
+    }
+    .print-sheet {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      padding: var(--space-xl);
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .print-header-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: var(--space-md);
+    }
+    table.print-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+    }
+    table.print-table th,
+    table.print-table td {
+      border: 1px solid var(--on-surface);
+      padding: 6px 8px;
+      text-align: left;
+    }
+    table.print-table th {
+      background: var(--surface-container-low);
+      font-weight: 600;
+    }
+    .student-print-card {
+      display: grid;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: 2px dashed var(--outline);
+    }
+    .student-print-card:last-child {
+      border-bottom: 0;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+      max-width: 720px;
+    }
+
+    /* Container queries for adaptive cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 440px) {
+      .adaptive-row { grid-template-columns: 1fr !important; }
+    }
+
+    /* Responsive mobile layout */
+    @media (max-width: 900px) {
+      .calendar-layout,
+      .split-2,
+      .split-asymmetric {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .class-bar {
+        padding: var(--space-sm);
+      }
+      .print-sheet {
+        padding: var(--space-md);
+      }
+      .print-header-grid {
+        grid-template-columns: 1fr;
+      }
+      .mobile-hide {
+        display: none !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print Media Styles */
+    @media print {
+      body {
+        background: var(--background);
+        color: var(--on-surface);
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .app-shell {
+        max-width: none;
+        padding: 0;
+        margin: 0;
+      }
+      .view-section {
+        display: none !important;
+      }
+      #view-print {
+        display: block !important;
+      }
+      .print-preview-wrap {
+        background: transparent;
+        border: 0;
+        padding: 0;
+      }
+      .print-sheet {
+        border: 0;
+        padding: 0;
+        max-width: none;
+      }
+      .student-print-card {
+        page-break-after: always;
+        border-bottom: 0;
+      }
+      .student-print-card:last-child {
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header no-print">
+      <div class="header-row">
+        <div class="brand-block">
+          <span class="label-mono">Нова українська школа · Інформатика · 2–4 класи</span>
+          <h1 class="headline">Зошит спостережень <strong>НУШ з інформатики</strong></h1>
+          <p class="helper-text">Поурочне та підсумкове оцінювання, групи результатів, інтерактивний календар семестру й резервне копіювання на Google Диск.</p>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary" onclick="switchTab('backup')">
+            <i data-lucide="hard-drive-upload" aria-hidden="true"></i>
+            <span id="header-backup-label">Google Диск / JSON</span>
+          </button>
+          <button type="button" class="btn btn-primary" onclick="quickSaveToDrive()">
+            <i data-lucide="save" aria-hidden="true"></i>
+            <span>Зберегти бекап</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Class & Scale Bar -->
+      <div class="class-bar">
+        <div class="class-selector-group">
+          <div class="field">
+            <label for="select-active-class">Активний клас</label>
+            <select id="select-active-class" class="select" onchange="onClassChange(this.value)"></select>
+          </div>
+          <div class="field">
+            <label for="select-class-grade">Паралель (шкала НУШ)</label>
+            <select id="select-class-grade" class="select" onchange="onGradeLevelChange(this.value)">
+              <option value="2">2 клас (З / П / Д / Н)</option>
+              <option value="3">3 клас (В / Д / С / П)</option>
+              <option value="4">4 клас (В / Д / С / П)</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-secondary btn-compact" onclick="toggleNewClassForm()">
+            <i data-lucide="plus" aria-hidden="true"></i>
+            <span>Новий клас</span>
+          </button>
+        </div>
+
+        <div class="scale-legend" id="active-scale-legend" aria-label="Шкала оцінювання"></div>
+      </div>
+
+      <!-- Collapsible New Class Creator -->
+      <div id="new-class-panel" class="layer" style="display: none;">
+        <div class="section-head">
+          <h2 class="sub-title">Додати новий клас</h2>
+          <button type="button" class="btn btn-ghost btn-compact" onclick="toggleNewClassForm()">Закрити</button>
+        </div>
+        <div class="header-actions" style="margin-top: var(--space-md);">
+          <div class="field">
+            <label for="new-class-name">Назва класу (наприклад, 2-Б)</label>
+            <input type="text" id="new-class-name" class="input" placeholder="2-Б" maxlength="20">
+          </div>
+          <div class="field">
+            <label for="new-class-grade">Клас</label>
+            <select id="new-class-grade" class="select">
+              <option value="2">2 клас (З / П / Д / Н)</option>
+              <option value="3">3 клас (В / Д / С / П)</option>
+              <option value="4">4 клас (В / Д / С / П)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="new-class-semester">Семестр</label>
+            <input type="text" id="new-class-semester" class="input" value="І семестр 2026–2027 н.р.">
+          </div>
+          <button type="button" class="btn btn-primary" onclick="createNewClass()">Створити клас</button>
+        </div>
+      </div>
+
+      <!-- Global inline notification -->
+      <div id="app-notice" class="notice-strip" style="display: none;" role="status" aria-live="polite">
+        <span id="app-notice-text"></span>
+        <button type="button" class="btn btn-ghost btn-compact" onclick="hideNotice()">Закрити</button>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="nav-tabs" aria-label="Розділи зошита">
+        <button type="button" class="nav-tab is-active" data-tab="journal" onclick="switchTab('journal')">
+          <i data-lucide="clipboard-check" aria-hidden="true"></i>
+          <span>Журнал оцінювання</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="dates" onclick="switchTab('dates')">
+          <i data-lucide="calendar-days" aria-hidden="true"></i>
+          <span>Уроки та дати семестру</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="students" onclick="switchTab('students')">
+          <i data-lucide="users" aria-hidden="true"></i>
+          <span>Учні та імпорт</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="analytics" onclick="switchTab('analytics')">
+          <i data-lucide="bar-chart-3" aria-hidden="true"></i>
+          <span>Аналітика та ГР</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="print" onclick="switchTab('print')">
+          <i data-lucide="printer" aria-hidden="true"></i>
+          <span>Друк / PDF</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="backup" onclick="switchTab('backup')">
+          <i data-lucide="folder-sync" aria-hidden="true"></i>
+          <span>Google Диск і файли</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- KPI Summary Strip -->
+    <section class="kpi-grid no-print" id="kpi-strip" aria-label="Коротка статистика класу"></section>
+
+    <!-- VIEW 1: JOURNAL & 1-TAP GRADING -->
+    <section id="view-journal" class="view-section is-active">
+      <div class="section-head">
+        <div>
+          <span class="label-mono">Оцінювання класу</span>
+          <h2 class="section-title">Журнал спостережень</h2>
+        </div>
+        <div class="sub-tabs" role="tablist" aria-label="Режим відображення журналу">
+          <button type="button" class="sub-tab is-active" id="mode-btn-mobile" onclick="setJournalMode('mobile')">
+            <i data-lucide="smartphone" aria-hidden="true"></i>
+            <span>Урок у 1 дотик</span>
+          </button>
+          <button type="button" class="sub-tab" id="mode-btn-grid" onclick="setJournalMode('grid')">
+            <i data-lucide="table" aria-hidden="true"></i>
+            <span>Поурочна сітка</span>
+          </button>
+          <button type="button" class="sub-tab" id="mode-btn-gr" onclick="setJournalMode('gr')">
+            <i data-lucide="layers" aria-hidden="true"></i>
+            <span>За ГР (1–4)</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="journal-content"></div>
+    </section>
+
+    <!-- VIEW 2: LESSONS & SEMESTER CALENDAR (DATES & TOPICS ONLY — NO ГР!) -->
+    <section id="view-dates" class="view-section">
+      <div class="section-head">
+        <div>
+          <span class="label-mono">Планування без прив’язки до ГР</span>
+          <h2 class="section-title">Уроки та дати семестру</h2>
+          <p class="helper-text">Налаштуйте період семестру, дні проведення уроків та періоди канікул — календар автоматично сформує актуальні дати та вилучить вихідні дні.</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="generateLessonsFromCalendar()">
+          <i data-lucide="refresh-cw" aria-hidden="true"></i>
+          <span>Оновити розклад дат</span>
+        </button>
+      </div>
+
+      <div class="calendar-layout">
+        <!-- Left Config Panel -->
+        <div class="layer" style="display: grid; gap: var(--space-md);">
+          <h3 class="sub-title">Параметри семестру</h3>
+
+          <div class="split-2">
+            <div class="field">
+              <label for="sem-start">Початок семестру</label>
+              <input type="date" id="sem-start" class="input" onchange="updateSemesterField('startDate', this.value)">
+            </div>
+            <div class="field">
+              <label for="sem-end">Кінець семестру</label>
+              <input type="date" id="sem-end" class="input" onchange="updateSemesterField('endDate', this.value)">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Дні проведення уроків інформатики</label>
+            <div class="weekday-chips" id="weekday-chips"></div>
+          </div>
+
+          <div class="field" style="border-top: var(--rule); padding-top: var(--space-md);">
+            <label>Канікули та неробочі періоди (автовидалення дат)</label>
+            <div id="holiday-list" style="display: grid; gap: var(--space-xs);"></div>
+          </div>
+
+          <div class="layer" style="display: grid; gap: var(--space-sm);">
+            <span class="label-mono">Додати період канікул</span>
+            <div class="field">
+              <label for="hol-name">Назва періоду</label>
+              <input type="text" id="hol-name" class="input" placeholder="Весняні канікули">
+            </div>
+            <div class="split-2">
+              <div class="field">
+                <label for="hol-start">Від</label>
+                <input type="date" id="hol-start" class="input">
+              </div>
+              <div class="field">
+                <label for="hol-end">До</label>
+                <input type="date" id="hol-end" class="input">
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="addHolidayRange()">Додати канікули</button>
+          </div>
+        </div>
+
+        <!-- Right Interactive Calendar + Lesson Topics List -->
+        <div style="display: grid; gap: var(--space-lg);">
+          <div class="layer-bordered" style="display: grid; gap: var(--space-md);">
+            <div class="section-head">
+              <div>
+                <h3 class="sub-title">Інтерактивний календар семестру</h3>
+                <p class="helper-text">Натисніть на будь-яку дату, щоб додати або вилучити урок вручну.</p>
+              </div>
+              <div class="scale-legend">
+                <span class="tag">Синій — урок</span>
+                <span class="tag tag-neutral">Закреслено — канікули</span>
+              </div>
+            </div>
+            <div id="interactive-calendar-grid" class="cal-months-grid"></div>
+          </div>
+
+          <div class="layer-bordered" style="display: grid; gap: var(--space-md);">
+            <div class="section-head">
+              <div>
+                <h3 class="sub-title">Список уроків (лише дати та теми)</h3>
+                <span class="helper-text" id="lessons-count-label"></span>
+              </div>
+              <div class="header-actions">
+                <button type="button" class="btn btn-secondary btn-compact" onclick="toggleBulkTopicsBox()">
+                  <i data-lucide="file-text" aria-hidden="true"></i>
+                  <span>Вставити теми списком</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="bulk-topics-box" class="layer" style="display: none; gap: var(--space-sm);">
+              <div class="field">
+                <label for="bulk-topics-input">Вставте перелік тем із календарного планування (кожна тема з нового рядка)</label>
+                <textarea id="bulk-topics-input" class="textarea" placeholder="1. Правила безпеки в кабінеті інформатики&#10;2. Інформація та дані навколо нас"></textarea>
+              </div>
+              <div class="header-actions">
+                <button type="button" class="btn btn-primary" onclick="applyBulkTopics()">Застосувати теми до дат</button>
+                <button type="button" class="btn btn-ghost" onclick="toggleBulkTopicsBox()">Скасувати</button>
+              </div>
+            </div>
+
+            <div id="lessons-dates-table"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: STUDENTS & 1-CLICK WORD/EXCEL IMPORT -->
+    <section id="view-students" class="view-section">
+      <div class="section-head">
+        <div>
+          <span class="label-mono">Склад класу</span>
+          <h2 class="section-title">Учні та швидкий імпорт з Word / Excel</h2>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="loadSampleClassData()">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          <span>Завантажити приклад класу</span>
+        </button>
+      </div>
+
+      <div class="split-asymmetric">
+        <!-- Import Panel -->
+        <div class="layer" style="display: grid; gap: var(--space-md);">
+          <h3 class="sub-title">Швидка вставка з Word або Excel у 1 клік</h3>
+          <p class="helper-text">Скопіюйте стовпець прізвищ та імен з Excel або нумерований список із Word і вставте нижче — нумерація, зайві пробіли та табуляції очистяться автоматично.</p>
+
+          <div class="field">
+            <label for="import-students-text">Список учнів (по одному в рядку)</label>
+            <textarea id="import-students-text" class="textarea" oninput="previewImportedStudents()" placeholder="1. Андрійчук Софія&#10;2. Бойко Максим&#10;3. Василенко Дарина"></textarea>
+          </div>
+
+          <div class="notice-strip" id="import-preview-bar">
+            <span id="import-preview-count">Вставте текст, щоб побачити попередній перелік</span>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" class="btn btn-primary" onclick="importStudentsOneClick(false)">
+              <i data-lucide="user-plus" aria-hidden="true"></i>
+              <span>Додати список у 1 клік</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="pasteFromClipboardToStudents()">
+              <i data-lucide="clipboard-paste" aria-hidden="true"></i>
+              <span>Вставити з буфера</span>
+            </button>
+            <button type="button" class="btn btn-ghost" onclick="importStudentsOneClick(true)">Замінити поточний список</button>
+          </div>
+
+          <div class="layer" style="display: grid; gap: var(--space-sm); margin-top: var(--space-sm);">
+            <span class="label-mono">Додати одного учня</span>
+            <div class="header-actions">
+              <div class="field" style="flex: 1 1 200px;">
+                <label for="single-student-name">Прізвище та ім’я</label>
+                <input type="text" id="single-student-name" class="input" placeholder="Ковальчук Олена">
+              </div>
+              <button type="button" class="btn btn-secondary" onclick="addSingleStudent()">Додати</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Students List -->
+        <div class="layer-bordered" style="display: grid; gap: var(--space-md);">
+          <div class="section-head">
+            <h3 class="sub-title">Список учнів класу (<span id="students-count-badge">0</span>)</h3>
+            <button type="button" class="btn btn-danger-ghost btn-compact" onclick="clearAllStudents(this)">Очистити список</button>
+          </div>
+          <div id="students-list-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ANALYTICS & EDITABLE GR -->
+    <section id="view-analytics" class="view-section">
+      <div class="section-head">
+        <div>
+          <span class="label-mono">Семестровий аналіз та компетентності</span>
+          <h2 class="section-title">Аналітика успішності та Групи Результатів (ГР)</h2>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="resetGrDefaults(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>Відновити типові ГР</span>
+        </button>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="split-2">
+        <div class="chart-card">
+          <div>
+            <span class="label-mono">Діаграма 1 · Розподіл рівнів</span>
+            <h3 class="sub-title">Успішність по Групах Результатів (ГР 1–4)</h3>
+          </div>
+          <div class="chart-box" style="min-height: 300px;">
+            <canvas id="chart-gr-breakdown"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div>
+            <span class="label-mono">Діаграма 2 · Семестровий зріз</span>
+            <h3 class="sub-title">Підсумкові рівні учнів класу</h3>
+          </div>
+          <div class="chart-box" style="min-height: 300px;">
+            <canvas id="chart-summary-dist"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Per-student chart -->
+      <div class="chart-card">
+        <div>
+          <span class="label-mono">Діаграма 3 · Індивідуальний профіль</span>
+          <h3 class="sub-title">Середній рівень кожного учня (уроки та ГР, шкала 1–4)</h3>
+        </div>
+        <div class="chart-box" id="chart-students-wrap" style="min-height: 320px;">
+          <canvas id="chart-students-profile"></canvas>
+        </div>
+      </div>
+
+      <!-- Semester Report Table by Student & GR -->
+      <div class="layer-bordered" style="display: grid; gap: var(--space-md);">
+        <h3 class="sub-title">Зведена таблиця семестрового звіту</h3>
+        <div id="analytics-report-table"></div>
+      </div>
+
+      <!-- Editable GR Cards -->
+      <div style="display: grid; gap: var(--space-md);">
+        <div class="section-head">
+          <div>
+            <span class="label-mono">Державний стандарт початкової освіти</span>
+            <h3 class="section-title">Групи Результатів з інформатики (можна редагувати)</h3>
+          </div>
+          <button type="button" class="btn btn-secondary btn-compact" onclick="addCustomGr()">
+            <i data-lucide="plus" aria-hidden="true"></i>
+            <span>Додати ГР</span>
+          </button>
+        </div>
+        <div class="card-grid" id="gr-cards-container"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: PRINT / PDF -->
+    <section id="view-print" class="view-section">
+      <div class="section-head no-print">
+        <div>
+          <span class="label-mono">Оформлення документації</span>
+          <h2 class="section-title">Формати для друку та PDF</h2>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary" onclick="exportClassCsv()">
+            <i data-lucide="file-spreadsheet" aria-hidden="true"></i>
+            <span>Експорт у CSV (Excel)</span>
+          </button>
+          <button type="button" class="btn btn-primary" onclick="triggerPrintPdf()">
+            <i data-lucide="printer" aria-hidden="true"></i>
+            <span>Друкувати / Зберегти PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="layer no-print" style="display: grid; gap: var(--space-md);">
+        <div class="header-actions">
+          <div class="field">
+            <label for="print-format-select">Формат документа</label>
+            <select id="print-format-select" class="select" onchange="renderPrintPreview()">
+              <option value="summary">1. Зведена відомість класу</option>
+              <option value="student">2. Зошит спостережень учня</option>
+              <option value="blank">3. Чистий бланк для заповнення</option>
+            </select>
+          </div>
+
+          <div class="field" id="print-student-picker-wrap" style="display: none;">
+            <label for="print-student-select">Оберіть учня</label>
+            <select id="print-student-select" class="select" onchange="renderPrintPreview()"></select>
+          </div>
+
+          <div class="field">
+            <label for="print-school-name">Заклад освіти</label>
+            <input type="text" id="print-school-name" class="input" placeholder="Ліцей / Гімназія №..." oninput="updateMetaField('schoolName', this.value)">
+          </div>
+
+          <div class="field">
+            <label for="print-teacher-name">Учитель</label>
+            <input type="text" id="print-teacher-name" class="input" placeholder="ПІБ учителя" oninput="updateMetaField('teacherName', this.value)">
+          </div>
+        </div>
+      </div>
+
+      <div class="print-preview-wrap">
+        <div class="print-sheet" id="print-sheet-area"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: GOOGLE DRIVE BACKUP & LOCAL JSON -->
+    <section id="view-backup" class="view-section">
+      <div class="section-head">
+        <div>
+          <span class="label-mono">Безпека даних (без онлайн-синхронізації)</span>
+          <h2 class="section-title">Збереження на Google Диск та файли .json</h2>
+          <p class="helper-text">Усі записи автоматично зберігаються у вашому робочому просторі, а для перенесення між пристроями або архівування ви можете створювати та відновлювати резервні копії (.json) на Google Диску чи локальному диску.</p>
+        </div>
+      </div>
+
+      <div class="split-2">
+        <!-- Save to Google Drive / JSON -->
+        <div class="layer" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; align-items: center; gap: var(--space-sm);">
+            <i data-lucide="hard-drive-upload" aria-hidden="true"></i>
+            <h3 class="sub-title">Зберегти резервну копію на Google Диск</h3>
+          </div>
+
+          <p class="helper-text">На смартфоні кнопка «Зберегти / Поділитися на Google Диск» відкриє системне меню вибору застосунку (оберіть Google Диск). На комп’ютері або планшеті файл <code>.json</code> завантажиться для збереження у вашу папку на Google Диску.</p>
+
+          <div class="notice-strip" id="backup-status-box">
+            <span id="backup-last-date">Резервна копія ще не створювалася в цій сесії</span>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" class="btn btn-primary" onclick="quickSaveToDrive()">
+              <i data-lucide="share-2" aria-hidden="true"></i>
+              <span>Зберегти / Поділитися на Google Диск (.json)</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="downloadJsonBackup()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span>Локальний експорт (.json)</span>
+            </button>
+            <button type="button" class="btn btn-ghost" onclick="copyJsonBackup()">
+              <i data-lucide="copy" aria-hidden="true"></i>
+              <span>Копіювати JSON</span>
+            </button>
+          </div>
+
+          <div class="layer" style="display: grid; gap: var(--space-xs);">
+            <span class="label-mono">Пам’ятка щодо роботи з Google Диском</span>
+            <p class="helper-text">1. Створіть на своєму Google Диску папку «Зошит НУШ Інформатика».</p>
+            <p class="helper-text">2. Натисніть «Зберегти на Google Диск (.json)» після уроку або наприкінці тижня.</p>
+            <p class="helper-text">3. Помістіть завантажений файл у цю папку або оберіть «Диск» у меню «Поділитися» на телефоні.</p>
+          </div>
+        </div>
+
+        <!-- Restore from Google Drive / Local JSON -->
+        <div class="layer-bordered" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; align-items: center; gap: var(--space-sm);">
+            <i data-lucide="hard-drive-download" aria-hidden="true"></i>
+            <h3 class="sub-title">Завантажити дані з Google Диска або пристрою</h3>
+          </div>
+
+          <p class="helper-text">Оберіть раніше збережений файл <code>.json</code> зі свого Google Диска (у файловому менеджері смартфона, планшета чи ПК оберіть джерело «Google Диск») або з локальної пам’яті.</p>
+
+          <div class="field">
+            <label for="json-import-file">Файл резервної копії (.json)</label>
+            <input type="file" id="json-import-file" class="input" accept=".json,application/json" style="padding-top: 8px;" onchange="handleJsonFileSelected(this)">
+          </div>
+
+          <div id="json-import-preview" class="layer" style="display: none; gap: var(--space-sm);">
+            <span class="label-mono">Перевірка файлу резервної копії</span>
+            <p id="json-import-summary" class="helper-text"></p>
+            <div class="header-actions">
+              <button type="button" class="btn btn-primary" onclick="confirmJsonRestore()">Відновити дані з цього файлу</button>
+              <button type="button" class="btn btn-ghost" onclick="cancelJsonRestore()">Скасувати</button>
+            </div>
+          </div>
+
+          <div style="border-top: var(--rule); padding-top: var(--space-md); display: grid; gap: var(--space-sm);">
+            <span class="label-mono">Керування активним класом</span>
+            <div class="header-actions">
+              <button type="button" class="btn btn-danger-ghost" onclick="deleteActiveClass(this)">Видалити поточний клас</button>
+              <button type="button" class="btn btn-danger-ghost" onclick="resetAllAppData(this)">Скинути всі дані додатка</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =====================================================================
+       STATE & CONSTANTS
+    ===================================================================== */
+    const DEFAULT_GR_LIST = [
+      {
+        id: `gr1`,
+        code: `ГР 1`,
+        title: `Робота з інформацією, даними, моделями`,
+        desc: `розпізнавання даних, пошук і впорядкування інформації, побудова простих моделей та алгоритмів.`
+      },
+      {
+        id: `gr2`,
+        code: `ГР 2`,
+        title: `Створення інформаційних продуктів`,
+        desc: `виконання практичних завдань, простих малюнків, презентацій, анімацій чи мініпроєктів за зразком або самостійно.`
+      },
+      {
+        id: `gr3`,
+        code: `ГР 3`,
+        title: `Робота в цифровому середовищі`,
+        desc: `базові навички користування пристроями, програмами та онлайн-сервісами.`
+      },
+      {
+        id: `gr4`,
+        code: `ГР 4`,
+        title: `Безпечна та відповідальна робота з ІТ`,
+        desc: `дотримання правил безпеки за комп’ютером і в інтернеті, доброчесність і культура спілкування.`
+      }
+    ];
+
+    const SCALE_BY_GRADE = {
+      '2': [
+        { code: `З`, label: `Зформовано`, weight: 4, css: `lvl-4` },
+        { code: `Д`, label: `Достатній`, weight: 3, css: `lvl-3` },
+        { code: `П`, label: `Потребує уваги`, weight: 2, css: `lvl-2` },
+        { code: `Н`, label: `Низький`, weight: 1, css: `lvl-1` }
+      ],
+      '3': [
+        { code: `В`, label: `Високий`, weight: 4, css: `lvl-4` },
+        { code: `Д`, label: `Достатній`, weight: 3, css: `lvl-3` },
+        { code: `С`, label: `Середній`, weight: 2, css: `lvl-2` },
+        { code: `П`, label: `Початковий`, weight: 1, css: `lvl-1` }
+      ],
+      '4': [
+        { code: `В`, label: `Високий`, weight: 4, css: `lvl-4` },
+        { code: `Д`, label: `Достатній`, weight: 3, css: `lvl-3` },
+        { code: `С`, label: `Середній`, weight: 2, css: `lvl-2` },
+        { code: `П`, label: `Початковий`, weight: 1, css: `lvl-1` }
+      ]
+    };
+
+    const WEEKDAY_NAMES = [
+      { d: 1, short: `Пн` },
+      { d: 2, short: `Вт` },
+      { d: 3, short: `Ср` },
+      { d: 4, short: `Чт` },
+      { d: 5, short: `Пт` },
+      { d: 6, short: `Сб` }
+    ];
+
+    const MONTH_NAMES_UK = [
+      `Січень`, `Лютий`, `Березень`, `Квітень`, `Травень`, `Червень`,
+      `Липень`, `Серпень`, `Вересень`, `Жовтень`, `Листопад`, `Грудень`
+    ];
+
+    let appState = createInitialState();
+    let uiState = {
+      activeTab: `journal`,
+      journalMode: `mobile`,
+      selectedLessonId: null,
+      activeCell: null, // { studentId, lessonId }
+      editingGrId: null,
+      pendingImportData: null
+    };
+    let chartInstances = {
+      gr: null,
+      summary: null,
+      students: null
+    };
+
+    function createDefaultClass(id, name, grade, semesterName) {
+      const semStart = `2026-09-01`;
+      const semEnd = `2026-12-25`;
+      const defaultHolidays = [
+        { id: `h1`, name: `Осінні канікули`, start: `2026-10-26`, end: `2026-11-01` },
+        { id: `h2`, name: `День захисників (святковий)`, start: `2026-10-01`, end: `2026-10-01` }
+      ];
+      const cls = {
+        id: id,
+        name: name,
+        grade: String(grade),
+        semesterName: semesterName || `І семестр 2026–2027 н.р.`,
+        students: [],
+        semesterConfig: {
+          startDate: semStart,
+          endDate: semEnd,
+          weekdays: [2], // Tuesday by default
+          holidays: defaultHolidays,
+          manualRemovedDates: [],
+          manualAddedDates: []
+        },
+        lessons: [],
+        grades: {},
+        grGrades: {},
+        grObservations: {}
+      };
+      cls.lessons = computeLessonsForConfig(cls.semesterConfig, []);
+      return cls;
+    }
+
+    function createInitialState() {
+      const c2 = createDefaultClass(`cls-2a`, `2-А`, `2`, `І семестр 2026–2027 н.р.`);
+      const c3 = createDefaultClass(`cls-3a`, `3-А`, `3`, `І семестр 2026–2027 н.р.`);
+      const c4 = createDefaultClass(`cls-4a`, `4-А`, `4`, `І семестр 2026–2027 н.р.`);
+      return {
+        version: 2,
+        activeClassId: `cls-3a`,
+        meta: {
+          schoolName: ``,
+          teacherName: ``,
+          lastBackupAt: null
+        },
+        grList: JSON.parse(JSON.stringify(DEFAULT_GR_LIST)),
+        classes: [c2, c3, c4]
+      };
+    }
+
+    /* =====================================================================
+       PERSISTENCE (notebookAppApi)
+    ===================================================================== */
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        console.error(`Помилка збереження стану:`, err);
+      }
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && Array.isArray(saved.classes) && saved.classes.length > 0) {
+            appState = normalizeImportedState(saved);
+          }
+        }
+      } catch (err) {
+        console.error(`Помилка завантаження стану:`, err);
+      }
+    }
+
+    function normalizeImportedState(raw) {
+      const base = createInitialState();
+      const grList = Array.isArray(raw.grList) && raw.grList.length > 0 ? raw.grList : base.grList;
+      const classes = Array.isArray(raw.classes) && raw.classes.length > 0 ? raw.classes.map(function (c) {
+        return {
+          id: String(c.id || `cls-${Date.now()}`),
+          name: String(c.name || `Клас`),
+          grade: [`2`, `3`, `4`].includes(String(c.grade)) ? String(c.grade) : `3`,
+          semesterName: String(c.semesterName || `І семестр 2026–2027 н.р.`),
+          students: Array.isArray(c.students) ? c.students : [],
+          semesterConfig: c.semesterConfig || base.classes[0].semesterConfig,
+          lessons: Array.isArray(c.lessons) ? c.lessons : [],
+          grades: c.grades && typeof c.grades === `object` ? c.grades : {},
+          grGrades: c.grGrades && typeof c.grGrades === `object` ? c.grGrades : {},
+          grObservations: c.grObservations && typeof c.grObservations === `object` ? c.grObservations : {}
+        };
+      }) : base.classes;
+
+      const activeExists = classes.some(function (c) { return c.id === raw.activeClassId; });
+      return {
+        version: 2,
+        activeClassId: activeExists ? raw.activeClassId : classes[0].id,
+        meta: {
+          schoolName: raw.meta && raw.meta.schoolName ? String(raw.meta.schoolName) : ``,
+          teacherName: raw.meta && raw.meta.teacherName ? String(raw.meta.teacherName) : ``,
+          lastBackupAt: raw.meta && raw.meta.lastBackupAt ? raw.meta.lastBackupAt : null
+        },
+        grList: grList,
+        classes: classes
+      };
+    }
+
+    /* =====================================================================
+       HELPERS
+    ===================================================================== */
+    function getActiveClass() {
+      const found = appState.classes.find(function (c) { return c.id === appState.activeClassId; });
+      return found || appState.classes[0];
+    }
+
+    function getScale(grade) {
+      return SCALE_BY_GRADE[String(grade)] || SCALE_BY_GRADE['3'];
+    }
+
+    function getLevelMeta(grade, code) {
+      if (!code) return null;
+      const scale = getScale(grade);
+      return scale.find(function (item) { return item.code === code; }) || null;
+    }
+
+    function computeSummaryLevel(grade, valuesArray) {
+      const scale = getScale(grade);
+      const weights = [];
+      valuesArray.forEach(function (code) {
+        const m = scale.find(function (s) { return s.code === code; });
+        if (m) weights.push(m.weight);
+      });
+      if (weights.length === 0) return { code: null, avg: 0, count: 0, css: `` };
+      const sum = weights.reduce(function (a, b) { return a + b; }, 0);
+      const avg = sum / weights.length;
+      let targetWeight = 1;
+      if (avg >= 3.5) targetWeight = 4;
+      else if (avg >= 2.5) targetWeight = 3;
+      else if (avg >= 1.5) targetWeight = 2;
+      const matched = scale.find(function (s) { return s.weight === targetWeight; }) || scale[scale.length - 1];
+      return {
+        code: matched.code,
+        label: matched.label,
+        avg: avg,
+        count: weights.length,
+        css: matched.css
+      };
+    }
+
+    function formatUkDate(isoDate) {
+      if (!isoDate || typeof isoDate !== `string`) return ``;
+      const parts = isoDate.split(`-`);
+      if (parts.length !== 3) return isoDate;
+      return `${parts[2]}.${parts[1]}`;
+    }
+
+    function formatUkDateFull(isoDate) {
+      if (!isoDate || typeof isoDate !== `string`) return ``;
+      const parts = isoDate.split(`-`);
+      if (parts.length !== 3) return isoDate;
+      return `${parts[2]}.${parts[1]}.${parts[0]}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function showNotice(text, tone) {
+      const box = document.getElementById(`app-notice`);
+      const txt = document.getElementById(`app-notice-text`);
+      if (!box || !txt) return;
+      txt.textContent = text;
+      box.className = `notice-strip ${tone ? 'is-' + tone : ''}`;
+      box.style.display = `flex`;
+    }
+
+    function hideNotice() {
+      const box = document.getElementById(`app-notice`);
+      if (box) box.style.display = `none`;
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    /* =====================================================================
+       NAVIGATION & TOP CONTROLS
+    ===================================================================== */
+    function switchTab(tabName) {
+      uiState.activeTab = tabName;
+      document.querySelectorAll(`.nav-tab`).forEach(function (btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(`.view-section`).forEach(function (sec) {
+        sec.classList.toggle(`is-active`, sec.id === `view-${tabName}`);
+      });
+
+      if (tabName === `journal`) renderJournalView();
+      if (tabName === `dates`) renderDatesView();
+      if (tabName === `students`) renderStudentsView();
+      if (tabName === `analytics`) renderAnalyticsView();
+      if (tabName === `print`) renderPrintView();
+      if (tabName === `backup`) renderBackupView();
+
+      refreshIcons();
+    }
+
+    function renderHeaderControls() {
+      const clsSelect = document.getElementById(`select-active-class`);
+      const gradeSelect = document.getElementById(`select-class-grade`);
+      const legend = document.getElementById(`active-scale-legend`);
+      const cls = getActiveClass();
+
+      if (clsSelect) {
+        clsSelect.innerHTML = appState.classes.map(function (c) {
+          const sel = c.id === cls.id ? `selected` : ``;
+          return `<option value="${escapeHtml(c.id)}" ${sel}>${escapeHtml(c.name)} (${escapeHtml(c.grade)} кл.)</option>`;
+        }).join(``);
+      }
+      if (gradeSelect) {
+        gradeSelect.value = cls.grade;
+      }
+      if (legend) {
+        const scale = getScale(cls.grade);
+        legend.innerHTML = scale.map(function (s) {
+          return `<span class="lvl-badge ${s.css}" title="${escapeHtml(s.label)}">${escapeHtml(s.code)} — ${escapeHtml(s.label)}</span>`;
+        }).join(``);
+      }
+      const backupBtnLabel = document.getElementById(`header-backup-label`);
+      if (backupBtnLabel) {
+        backupBtnLabel.textContent = appState.meta.lastBackupAt ? `Бекап: ${appState.meta.lastBackupAt}` : `Google Диск / JSON`;
+      }
+    }
+
+    function onClassChange(newId) {
+      appState.activeClassId = newId;
+      uiState.selectedLessonId = null;
+      uiState.activeCell = null;
+      persistState();
+      renderAll();
+    }
+
+    function onGradeLevelChange(newGrade) {
+      const cls = getActiveClass();
+      const oldGrade = cls.grade;
+      if (oldGrade === newGrade) return;
+
+      // Map existing grades when switching between grade 2 and grades 3-4
+      const map2to34 = { 'З': 'В', 'Д': 'Д', 'П': 'С', 'Н': 'П' };
+      const map34to2 = { 'В': 'З', 'Д': 'Д', 'С': 'П', 'П': 'Н' };
+
+      if (oldGrade === `2` && (newGrade === `3` || newGrade === `4`)) {
+        convertClassGrades(cls, map2to34);
+      } else if ((oldGrade === `3` || oldGrade === `4`) && newGrade === `2`) {
+        convertClassGrades(cls, map34to2);
+      }
+
+      cls.grade = String(newGrade);
+      persistState();
+      renderAll();
+      showNotice(`Шкалу оцінювання оновлено для ${newGrade} класу.`, `success`);
+    }
+
+    function convertClassGrades(cls, mapObj) {
+      Object.keys(cls.grades).forEach(function (stId) {
+        const row = cls.grades[stId];
+        Object.keys(row).forEach(function (lId) {
+          if (mapObj[row[lId]]) row[lId] = mapObj[row[lId]];
+        });
+      });
+      Object.keys(cls.grGrades).forEach(function (stId) {
+        const row = cls.grGrades[stId];
+        Object.keys(row).forEach(function (gId) {
+          if (mapObj[row[gId]]) row[gId] = mapObj[row[gId]];
+        });
+      });
+    }
+
+    function toggleNewClassForm() {
+      const panel = document.getElementById(`new-class-panel`);
+      if (!panel) return;
+      panel.style.display = panel.style.display === `none` ? `block` : `none`;
+    }
+
+    function createNewClass() {
+      const nameEl = document.getElementById(`new-class-name`);
+      const gradeEl = document.getElementById(`new-class-grade`);
+      const semEl = document.getElementById(`new-class-semester`);
+      const name = nameEl ? nameEl.value.trim() : ``;
+      const grade = gradeEl ? gradeEl.value : `3`;
+      const sem = semEl ? semEl.value.trim() : `І семестр 2026–2027 н.р.`;
+
+      if (!name) {
+        showNotice(`Вкажіть назву нового класу (наприклад, 2-Б).`, `warning`);
+        return;
+      }
+      const id = `cls-${Date.now()}`;
+      const created = createDefaultClass(id, name, grade, sem);
+      appState.classes.push(created);
+      appState.activeClassId = id;
+      if (nameEl) nameEl.value = ``;
+      toggleNewClassForm();
+      persistState();
+      renderAll();
+      showNotice(`Клас «${name}» (${grade} клас) створено.`, `success`);
+    }
+
+    /* =====================================================================
+       KPI STRIP
+    ===================================================================== */
+    function renderKpiStrip() {
+      const container = document.getElementById(`kpi-strip`);
+      if (!container) return;
+      const cls = getActiveClass();
+      const studentsCount = cls.students.length;
+      const lessonsCount = cls.lessons.length;
+
+      let totalGradedCells = 0;
+      let highOrSufficientCount = 0;
+      let studentsWithSummary = 0;
+      let sumClassAvg = 0;
+
+      cls.students.forEach(function (st) {
+        const stGrades = cls.grades[st.id] || {};
+        const vals = cls.lessons.map(function (l) { return stGrades[l.id]; }).filter(Boolean);
+        totalGradedCells += vals.length;
+        const summary = computeSummaryLevel(cls.grade, vals);
+        if (summary.code) {
+          studentsWithSummary += 1;
+          sumClassAvg += summary.avg;
+          const meta = getLevelMeta(cls.grade, summary.code);
+          if (meta && meta.weight >= 3) highOrSufficientCount += 1;
+        }
+      });
+
+      const classAvgSummary = studentsWithSummary > 0
+        ? computeSummaryLevel(cls.grade, [getScale(cls.grade).find(function (s) {
+            const avgVal = sumClassAvg / studentsWithSummary;
+            const targetW = avgVal >= 3.5 ? 4 : avgVal >= 2.5 ? 3 : avgVal >= 1.5 ? 2 : 1;
+            return s.weight === targetW;
+          }).code])
+        : { code: `—`, label: `Немає оцінок` };
+
+      const shareHigh = studentsWithSummary > 0
+        ? `${Math.round((highOrSufficientCount / studentsWithSummary) * 100)}%`
+        : `0%`;
+
+      container.innerHTML = `
+        <div class="kpi-tile is-primary">
+          <span class="label-mono">Клас · ${escapeHtml(cls.grade)} клас</span>
+          <div class="kpi-value">${escapeHtml(cls.name)}</div>
+          <span class="helper-text">${escapeHtml(cls.semesterName)}</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label-mono">Учнів / Уроків</span>
+          <div class="kpi-value">${studentsCount} / ${lessonsCount}</div>
+          <span class="helper-text">Виставлено оцінок: ${totalGradedCells}</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label-mono">Середній рівень класу</span>
+          <div class="kpi-value">${escapeHtml(classAvgSummary.code || '—')}</div>
+          <span class="helper-text">${escapeHtml(classAvgSummary.label || 'Потрібні поточні оцінки')}</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label-mono">Достатній та високий рівень</span>
+          <div class="kpi-value">${shareHigh}</div>
+          <span class="helper-text">${highOrSufficientCount} із ${studentsWithSummary} оцінених учнів</span>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       VIEW 1: JOURNAL & 1-TAP GRADING
+    ===================================================================== */
+    function setJournalMode(mode) {
+      uiState.journalMode = mode;
+      [`mobile`, `grid`, `gr`].forEach(function (m) {
+        const btn = document.getElementById(`mode-btn-${m}`);
+        if (btn) btn.classList.toggle(`is-active`, m === mode);
+      });
+      renderJournalView();
+      refreshIcons();
+    }
+
+    function renderJournalView() {
+      const container = document.getElementById(`journal-content`);
+      if (!container) return;
+      const cls = getActiveClass();
+
+      if (cls.students.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <span class="label-mono">Початок роботи з класом «${escapeHtml(cls.name)}»</span>
+            <h3 class="section-title">У цьому класі ще немає списку учнів</h3>
+            <p class="helper-text">Вставте список учнів із Word або Excel за один клік, або завантажте демонстраційний клас із прикладом оцінок і тем для швидкого ознайомлення.</p>
+            <div class="header-actions">
+              <button type="button" class="btn btn-primary" onclick="switchTab('students')">
+                <i data-lucide="user-plus" aria-hidden="true"></i>
+                <span>Вставити учнів з Word / Excel</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="loadSampleClassData()">
+                <i data-lucide="sparkles" aria-hidden="true"></i>
+                <span>Заповнити тестовий клас (8 учнів)</span>
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (cls.lessons.length === 0 && uiState.journalMode !== `gr`) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <span class="label-mono">Розклад семестру</span>
+            <h3 class="section-title">Не задано жодної дати уроку</h3>
+            <p class="helper-text">Перейдіть у вкладку «Уроки та дати семестру», оберіть період семестру та дні проведення інформатики.</p>
+            <div class="header-actions">
+              <button type="button" class="btn btn-primary" onclick="switchTab('dates')">Налаштувати дати семестру</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (uiState.journalMode === `mobile`) {
+        renderMobileOneTapJournal(container, cls);
+      } else if (uiState.journalMode === `grid`) {
+        renderPoUrochnaGrid(container, cls);
+      } else {
+        renderGrJournal(container, cls);
+      }
+    }
+
+    function ensureSelectedLesson(cls) {
+      if (!cls.lessons || cls.lessons.length === 0) return null;
+      const found = cls.lessons.find(function (l) { return l.id === uiState.selectedLessonId; });
+      if (found) return found;
+      uiState.selectedLessonId = cls.lessons[0].id;
+      return cls.lessons[0];
+    }
+
+    function renderMobileOneTapJournal(container, cls) {
+      const lesson = ensureSelectedLesson(cls);
+      const scale = getScale(cls.grade);
+      const lessonIdx = cls.lessons.findIndex(function (l) { return l.id === lesson.id; });
+
+      let gradedCount = 0;
+      cls.students.forEach(function (st) {
+        if (cls.grades[st.id] && cls.grades[st.id][lesson.id]) gradedCount += 1;
+      });
+
+      const lessonOptions = cls.lessons.map(function (l, idx) {
+        const sel = l.id === lesson.id ? `selected` : ``;
+        const topicLabel = l.topic ? ` — ${l.topic}` : ` (без теми)`;
+        return `<option value="${escapeHtml(l.id)}" ${sel}>Урок ${idx + 1} · ${formatUkDate(l.date)}${escapeHtml(topicLabel)}</option>`;
+      }).join(``);
+
+      const cardsHtml = cls.students.map(function (st, idx) {
+        const stGrades = cls.grades[st.id] || {};
+        const current = stGrades[lesson.id] || ``;
+        const allVals = cls.lessons.map(function (l) { return stGrades[l.id]; }).filter(Boolean);
+        const summary = computeSummaryLevel(cls.grade, allVals);
+
+        const tapButtons = scale.map(function (s) {
+          const isSel = current === s.code ? `is-selected` : ``;
+          return `<button type="button" class="tap-btn ${s.css} ${isSel}" title="${escapeHtml(s.label)}" onclick="setLessonGrade('${escapeHtml(st.id)}', '${escapeHtml(lesson.id)}', '${escapeHtml(s.code)}')">${escapeHtml(s.code)}</button>`;
+        }).join(``);
+
+        return `
+          <div class="mobile-student-card">
+            <div class="mobile-student-info">
+              <span class="mobile-student-name">${idx + 1}. ${escapeHtml(st.name)}</span>
+              <span class="label-mono">Підсумок: ${summary.code ? `${escapeHtml(summary.code)} (${summary.avg.toFixed(1)})` : '—'}</span>
+            </div>
+            <div class="tap-group" role="group" aria-label="Рівень для ${escapeHtml(st.name)}">
+              ${tapButtons}
+              <button type="button" class="tap-btn-clear" title="Очистити оцінку" onclick="setLessonGrade('${escapeHtml(st.id)}', '${escapeHtml(lesson.id)}', '')">
+                <i data-lucide="x" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      const batchButtons = scale.map(function (s) {
+        return `<button type="button" class="btn btn-secondary btn-compact" onclick="fillMissingLessonGrades('${escapeHtml(lesson.id)}', '${escapeHtml(s.code)}')">Усім неоціненим: ${escapeHtml(s.code)}</button>`;
+      }).join(``);
+
+      container.innerHTML = `
+        <div class="layer" style="display: grid; gap: var(--space-md);">
+          <div class="header-row">
+            <div class="field" style="flex: 1 1 320px;">
+              <label for="mobile-lesson-select">Урок для оцінювання (${gradedCount} з ${cls.students.length} оцінено)</label>
+              <select id="mobile-lesson-select" class="select" onchange="selectMobileLesson(this.value)">
+                ${lessonOptions}
+              </select>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-secondary btn-compact" ${lessonIdx <= 0 ? 'disabled' : ''} onclick="stepMobileLesson(-1)">
+                <i data-lucide="chevron-left" aria-hidden="true"></i>
+                <span>Попередній</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-compact" ${lessonIdx >= cls.lessons.length - 1 ? 'disabled' : ''} onclick="stepMobileLesson(1)">
+                <span>Наступний</span>
+                <i data-lucide="chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <span class="label-mono">Швидке заповнення:</span>
+            ${batchButtons}
+          </div>
+        </div>
+
+        <div class="mobile-grade-list">
+          ${cardsHtml}
+        </div>
+      `;
+    }
+
+    function selectMobileLesson(lessonId) {
+      uiState.selectedLessonId = lessonId;
+      renderJournalView();
+      refreshIcons();
+    }
+
+    function stepMobileLesson(delta) {
+      const cls = getActiveClass();
+      const idx = cls.lessons.findIndex(function (l) { return l.id === uiState.selectedLessonId; });
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < cls.lessons.length) {
+        uiState.selectedLessonId = cls.lessons[nextIdx].id;
+        renderJournalView();
+        refreshIcons();
+      }
+    }
+
+    function setLessonGrade(studentId, lessonId, code) {
+      const cls = getActiveClass();
+      if (!cls.grades[studentId]) cls.grades[studentId] = {};
+      if (!code) {
+        delete cls.grades[studentId][lessonId];
+      } else {
+        cls.grades[studentId][lessonId] = code;
+      }
+      persistState();
+      renderKpiStrip();
+      renderJournalView();
+      refreshIcons();
+    }
+
+    function fillMissingLessonGrades(lessonId, code) {
+      const cls = getActiveClass();
+      cls.students.forEach(function (st) {
+        if (!cls.grades[st.id]) cls.grades[st.id] = {};
+        if (!cls.grades[st.id][lessonId]) {
+          cls.grades[st.id][lessonId] = code;
+        }
+      });
+      persistState();
+      renderKpiStrip();
+      renderJournalView();
+      refreshIcons();
+      showNotice(`Неоціненим учням на уроці встановлено рівень «${code}».`, `success`);
+    }
+
+    function renderPoUrochnaGrid(container, cls) {
+      const scale = getScale(cls.grade);
+      let pickerHtml = ``;
+      if (uiState.activeCell) {
+        const stObj = cls.students.find(function (s) { return s.id === uiState.activeCell.studentId; });
+        const lsObj = cls.lessons.find(function (l) { return l.id === uiState.activeCell.lessonId; });
+        if (stObj && lsObj) {
+          const cur = (cls.grades[stObj.id] && cls.grades[stObj.id][lsObj.id]) || ``;
+          const btns = scale.map(function (s) {
+            const sel = cur === s.code ? `is-selected` : ``;
+            return `<button type="button" class="tap-btn ${s.css} ${sel}" onclick="setCellGradeAndKeep('${escapeHtml(stObj.id)}', '${escapeHtml(lsObj.id)}', '${escapeHtml(s.code)}')">${escapeHtml(s.code)} (${escapeHtml(s.label)})</button>`;
+          }).join(``);
+          pickerHtml = `
+            <div class="quick-picker-bar">
+              <div>
+                <span class="label-mono">Швидке виставлення</span>
+                <div><strong>${escapeHtml(stObj.name)}</strong> · ${formatUkDate(lsObj.date)} ${lsObj.topic ? `(${escapeHtml(lsObj.topic)})` : ``}</div>
+              </div>
+              <div class="tap-group">
+                ${btns}
+                <button type="button" class="tap-btn-clear" title="Очистити" onclick="setCellGradeAndKeep('${escapeHtml(stObj.id)}', '${escapeHtml(lsObj.id)}', '')">
+                  <i data-lucide="x" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      const thLessons = cls.lessons.map(function (l) {
+        return `
+          <th class="lesson-th" title="${escapeHtml(l.topic || 'Без теми')}">
+            <span class="lesson-th-date">${formatUkDate(l.date)}</span>
+            <span class="lesson-th-topic">${escapeHtml(l.topic || '—')}</span>
+          </th>
+        `;
+      }).join(``);
+
+      const rowsHtml = cls.students.map(function (st, idx) {
+        const stGrades = cls.grades[st.id] || {};
+        const cells = cls.lessons.map(function (l) {
+          const code = stGrades[l.id] || ``;
+          const meta = getLevelMeta(cls.grade, code);
+          const badge = meta
+            ? `<span class="lvl-badge ${meta.css}">${escapeHtml(code)}</span>`
+            : `<span class="lvl-badge">·</span>`;
+          return `
+            <td style="text-align: center;">
+              <button type="button" class="cell-btn" onclick="openCellPicker('${escapeHtml(st.id)}', '${escapeHtml(l.id)}')">
+                ${badge}
+              </button>
+            </td>
+          `;
+        }).join(``);
+
+        const allVals = cls.lessons.map(function (l) { return stGrades[l.id]; }).filter(Boolean);
+        const summary = computeSummaryLevel(cls.grade, allVals);
+        const sumBadge = summary.code
+          ? `<span class="lvl-badge ${summary.css}" title="Середнє ${summary.avg.toFixed(2)} за ${summary.count} ур.">${escapeHtml(summary.code)}</span> <span class="label-mono">${summary.avg.toFixed(1)}</span>`
+          : `<span class="label-mono">—</span>`;
+
+        return `
+          <tr>
+            <td class="sticky-col-name"><strong>${idx + 1}.</strong> ${escapeHtml(st.name)}</td>
+            ${cells}
+            <td class="sticky-col-summary">${sumBadge}</td>
+          </tr>
+        `;
+      }).join(``);
+
+      container.innerHTML = `
+        <p class="helper-text">Натисніть на будь-яку клітинку в сітці, щоб швидко встановити рівень, або перегляньте автоматичний підсумок семестру у правій колонці.</p>
+        ${pickerHtml}
+        <div class="table-scroll">
+          <table class="journal-table">
+            <thead>
+              <tr>
+                <th class="sticky-col-name">Учень / Учениця</th>
+                ${thLessons}
+                <th class="sticky-col-summary">Підсумок семестру</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function openCellPicker(studentId, lessonId) {
+      uiState.activeCell = { studentId: studentId, lessonId: lessonId };
+      renderJournalView();
+      refreshIcons();
+    }
+
+    function setCellGradeAndKeep(studentId, lessonId, code) {
+      const cls = getActiveClass();
+      if (!cls.grades[studentId]) cls.grades[studentId] = {};
+      if (!code) delete cls.grades[studentId][lessonId];
+      else cls.grades[studentId][lessonId] = code;
+      persistState();
+      renderKpiStrip();
+      renderJournalView();
+      refreshIcons();
+    }
+
+    function renderGrJournal(container, cls) {
+      const scale = getScale(cls.grade);
+      const grHeaders = appState.grList.map(function (gr) {
+        return `<th title="${escapeHtml(gr.title)}">${escapeHtml(gr.code)}<br><span style="font-weight:400; font-size:0.72rem; color:var(--on-surface-variant);">${escapeHtml(gr.title.slice(0, 26))}${gr.title.length > 26 ? '…' : ''}</span></th>`;
+      }).join(``);
+
+      const rowsHtml = cls.students.map(function (st, idx) {
+        const stGr = cls.grGrades[st.id] || {};
+        const grCells = appState.grList.map(function (gr) {
+          const cur = stGr[gr.id] || ``;
+          const btns = scale.map(function (s) {
+            const sel = cur === s.code ? `is-selected` : ``;
+            return `<button type="button" class="tap-btn ${s.css} ${sel}" style="min-width:38px; min-height:38px; font-size:0.8125rem;" onclick="setStudentGrGrade('${escapeHtml(st.id)}', '${escapeHtml(gr.id)}', '${escapeHtml(s.code)}')">${escapeHtml(s.code)}</button>`;
+          }).join(``);
+          return `<td><div class="tap-group">${btns}</div></td>`;
+        }).join(``);
+
+        const grVals = appState.grList.map(function (g) { return stGr[g.id]; }).filter(Boolean);
+        const summary = computeSummaryLevel(cls.grade, grVals);
+        const sumCell = summary.code
+          ? `<span class="lvl-badge ${summary.css}">${escapeHtml(summary.code)}</span> <span class="label-mono">${summary.avg.toFixed(1)}</span>`
+          : `<span class="label-mono">—</span>`;
+
+        return `
+          <tr>
+            <td class="sticky-col-name"><strong>${idx + 1}.</strong> ${escapeHtml(st.name)}</td>
+            ${grCells}
+            <td class="sticky-col-summary">${sumCell}</td>
+          </tr>
+        `;
+      }).join(``);
+
+      container.innerHTML = `
+        <p class="helper-text">Фіксуйте результати спостережень за Групами Результатів (ГР 1–4) в один дотик — вони автоматично формують діаграми в аналітиці та профіль учня.</p>
+        <div class="table-scroll">
+          <table class="journal-table">
+            <thead>
+              <tr>
+                <th class="sticky-col-name">Учень / Учениця</th>
+                ${grHeaders}
+                <th class="sticky-col-summary">За ГР</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function setStudentGrGrade(studentId, grId, code) {
+      const cls = getActiveClass();
+      if (!cls.grGrades[studentId]) cls.grGrades[studentId] = {};
+      if (cls.grGrades[studentId][grId] === code) {
+        delete cls.grGrades[studentId][grId];
+      } else {
+        cls.grGrades[studentId][grId] = code;
+      }
+      persistState();
+      renderJournalView();
+      refreshIcons();
+    }
+
+    /* =====================================================================
+       VIEW 2: LESSONS & SEMESTER CALENDAR (DATES & TOPICS ONLY — NO GR)
+    ===================================================================== */
+    function isDateInHoliday(iso, holidays) {
+      return (holidays || []).some(function (h) {
+        return h.start && h.end && iso >= h.start && iso <= h.end;
+      });
+    }
+
+    function computeLessonsForConfig(cfg, existingLessons) {
+      const topicMap = {};
+      (existingLessons || []).forEach(function (l) {
+        if (l.date) topicMap[l.date] = { id: l.id, topic: l.topic || `` };
+      });
+
+      const datesSet = new Set();
+      if (cfg.startDate && cfg.endDate && cfg.startDate <= cfg.endDate) {
+        const cur = new Date(cfg.startDate + `T00:00:00`);
+        const end = new Date(cfg.endDate + `T00:00:00`);
+        const weekdays = cfg.weekdays || [];
+        const removed = cfg.manualRemovedDates || [];
+        let guard = 0;
+
+        while (cur <= end && guard < 400) {
+          guard += 1;
+          const dow = cur.getDay() === 0 ? 7 : cur.getDay();
+          const iso = toIsoLocal(cur);
+          if (weekdays.includes(dow) && !isDateInHoliday(iso, cfg.holidays) && !removed.includes(iso)) {
+            datesSet.add(iso);
+          }
+          cur.setDate(cur.getDate() + 1);
+        }
+      }
+
+      (cfg.manualAddedDates || []).forEach(function (iso) {
+        if (!isDateInHoliday(iso, cfg.holidays)) {
+          datesSet.add(iso);
+        }
+      });
+
+      const sortedDates = Array.from(datesSet).sort();
+      return sortedDates.map(function (iso, index) {
+        const prev = topicMap[iso];
+        return {
+          id: prev ? prev.id : `les-${iso}`,
+          date: iso,
+          topic: prev ? prev.topic : `Урок ${index + 1}`
+        };
+      });
+    }
+
+    function toIsoLocal(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, `0`);
+      const d = String(dateObj.getDate()).padStart(2, `0`);
+      return `${y}-${m}-${d}`;
+    }
+
+    function renderDatesView() {
+      const cls = getActiveClass();
+      const cfg = cls.semesterConfig;
+
+      const startEl = document.getElementById(`sem-start`);
+      const endEl = document.getElementById(`sem-end`);
+      if (startEl) startEl.value = cfg.startDate || ``;
+      if (endEl) endEl.value = cfg.endDate || ``;
+
+      const chipsEl = document.getElementById(`weekday-chips`);
+      if (chipsEl) {
+        chipsEl.innerHTML = WEEKDAY_NAMES.map(function (w) {
+          const active = (cfg.weekdays || []).includes(w.d) ? `is-active` : ``;
+          return `<button type="button" class="weekday-chip ${active}" onclick="toggleWeekday(${w.d})">${w.short}</button>`;
+        }).join(``);
+      }
+
+      const holListEl = document.getElementById(`holiday-list`);
+      if (holListEl) {
+        if (!cfg.holidays || cfg.holidays.length === 0) {
+          holListEl.innerHTML = `<p class="helper-text">Періодів канікул не додано.</p>`;
+        } else {
+          holListEl.innerHTML = cfg.holidays.map(function (h) {
+            return `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); background:var(--background); padding:var(--space-xs) var(--space-sm); border:var(--rule);">
+                <div>
+                  <strong>${escapeHtml(h.name)}</strong>
+                  <div class="label-mono">${formatUkDateFull(h.start)} — ${formatUkDateFull(h.end)}</div>
+                </div>
+                <button type="button" class="btn btn-danger-ghost btn-compact" onclick="removeHolidayRange('${escapeHtml(h.id)}')" title="Видалити період">
+                  <i data-lucide="trash-2" aria-hidden="true"></i>
+                </button>
+              </div>
+            `;
+          }).join(``);
+        }
+      }
+
+      renderInteractiveCalendar(cls);
+      renderLessonsDatesTable(cls);
+    }
+
+    function updateSemesterField(field, val) {
+      const cls = getActiveClass();
+      cls.semesterConfig[field] = val;
+      cls.lessons = computeLessonsForConfig(cls.semesterConfig, cls.lessons);
+      persistState();
+      renderKpiStrip();
+      renderDatesView();
+      refreshIcons();
+    }
+
+    function toggleWeekday(dow) {
+      const cls = getActiveClass();
+      const arr = cls.semesterConfig.weekdays || [];
+      const idx = arr.indexOf(dow);
+      if (idx >= 0) arr.splice(idx, 1);
+      else arr.push(dow);
+      cls.semesterConfig.weekdays = arr;
+      cls.lessons = computeLessonsForConfig(cls.semesterConfig, cls.lessons);
+      persistState();
+      renderKpiStrip();
+      renderDatesView();
+      refreshIcons();
+    }
+
+    function addHolidayRange() {
+      const nameEl = document.getElementById(`hol-name`);
+      const startEl = document.getElementById(`hol-start`);
+      const endEl = document.getElementById(`hol-end`);
+      const name = nameEl ? nameEl.value.trim() : ``;
+      const start = startEl ? startEl.value : ``;
+      const end = endEl ? endEl.value : ``;
+
+      if (!start || !end || start > end) {
+        showNotice(`Оберіть коректні дати початку та кінця канікул.`, `warning`);
+        return;
+      }
+      const cls = getActiveClass();
+      cls.semesterConfig.holidays.push({
+        id: `hol-${Date.now()}`,
+        name: name || `Канікули`,
+        start: start,
+        end: end
+      });
+      cls.lessons = computeLessonsForConfig(cls.semesterConfig, cls.lessons);
+      if (nameEl) nameEl.value = ``;
+      if (startEl) startEl.value = ``;
+      if (endEl) endEl.value = ``;
+      persistState();
+      renderKpiStrip();
+      renderDatesView();
+      refreshIcons();
+      showNotice(`Дати канікул автоматично вилучено з розкладу уроків.`, `success`);
+    }
+
+    function removeHolidayRange(id) {
+      const cls = getActiveClass();
+      cls.semesterConfig.holidays = (cls.semesterConfig.holidays || []).filter(function (h) { return h.id !== id; });
+      cls.lessons = computeLessonsForConfig(cls.semesterConfig, cls.lessons);
+      persistState();
+      renderKpiStrip();
+      renderDatesView();
+      refreshIcons();
+    }
+
+    function generateLessonsFromCalendar() {
+      const cls = getActiveClass();
+      cls.lessons = computeLessonsForConfig(cls.semesterConfig, cls.lessons);
+      persistState();
+      renderKpiStrip();
+      renderDatesView();
+      refreshIcons();
+      showNotice(`Календар дат оновлено (${cls.lessons.length} уроків без урахування канікул).`, `success`);
+    }
+
+    function renderInteractiveCalendar(cls) {
+      const gridEl = document.getElementById(`interactive-calendar-grid`);
+      if (!gridEl) return;
+      const cfg = cls.semesterConfig;
+      if (!cfg.startDate || !cfg.endDate || cfg.startDate > cfg.endDate) {
+        gridEl.innerHTML = `<p class="helper-text">Оберіть коректний період семестру для відображення календаря.</p>`;
+        return;
+      }
+
+      const lessonDateSet = new Set(cls.lessons.map(function (l) { return l.date; }));
+      const startParts = cfg.startDate.split(`-`).map(Number);
+      const endParts = cfg.endDate.split(`-`).map(Number);
+
+      let curYear = startParts[0];
+      let curMonth = startParts[1] - 1;
+      const endYear = endParts[0];
+      const endMonth = endParts[1] - 1;
+
+      const monthsHtml = [];
+      let safety = 0;
+      while ((curYear < endYear || (curYear === endYear && curMonth <= endMonth)) && safety < 12) {
+        safety += 1;
+        monthsHtml.push(buildMonthCardHtml(curYear, curMonth, cfg, lessonDateSet));
+        curMonth += 1;
+        if (curMonth > 11) {
+          curMonth = 0;
+          curYear += 1;
+        }
+      }
+      gridEl.innerHTML = monthsHtml.join(``);
+    }
+
+    function buildMonthCardHtml(year, month, cfg, lessonDateSet) {
+      const firstDay = new Date(year, month, 1);
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const firstDow = firstDay.getDay() === 0 ? 7 : firstDay.getDay();
+
+      let cells = ``;
+      for (let i = 1; i < firstDow; i++) {
+        cells += `<span class="cal-day is-out"></span>`;
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const inRange = iso >= cfg.startDate && iso <= cfg.endDate;
+        const isHol = isDateInHoliday(iso, cfg.holidays);
+        const isLes = lessonDateSet.has(iso);
+        let clsName = `cal-day`;
+        if (!inRange) clsName += ` is-out`;
+        else if (isHol) clsName += ` is-holiday`;
+        else if (isLes) clsName += ` is-lesson`;
+
+        const disabledAttr = !inRange || isHol ? `disabled` : ``;
+        cells += `<button type="button" class="${clsName}" ${disabledAttr} onclick="toggleCalendarDate('${iso}')">${day}</button>`;
+      }
+
+      return `
+        <div class="cal-month-card">
+          <div class="cal-month-title">${MONTH_NAMES_UK[month]} ${year}</div>
+          <div class="cal-grid">
+            <span class="cal-dow">Пн</span><span class="cal-dow">Вт</span><span class="cal-dow">Ср</span><span class="cal-dow">Чт</span><span class="cal-dow">Пт</span><span class="cal-dow">Сб</span><span class="cal-dow">Нд</span>
+            ${cells}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleCalendarDate(iso) {
+      const cls = getActiveClass();
+      const cfg = cls.semesterConfig;
+      cfg.manualRemovedDates = cfg.manualRemovedDates || [];
+      cfg.manualAddedDates = cfg.manualAddedDates || [];
+
+      const existsAsLesson = cls.lessons.some(function (l) { return l.date === iso; });
+      if (existsAsLesson) {
+        if (!cfg.manualRemovedDates.includes(iso)) cfg.manualRemovedDates.push(iso);
+        cfg.manualAddedDates = cfg.manualAddedDates.filter(function (d) { return d !== iso; });
+      } else {
+        cfg.manualRemovedDates = cfg.manualRemovedDates.filter(function (d) { return d !== iso; });
+        if (!cfg.manualAddedDates.includes(iso)) cfg.manualAddedDates.push(iso);
+      }
+
+      cls.lessons = computeLessonsForConfig(cfg, cls.lessons);
+      persistState();
+      renderKpiStrip();
+      renderDatesView();
+      refreshIcons();
+    }
+
+    function renderLessonsDatesTable(cls) {
+      const countEl = document.getElementById(`lessons-count-label`);
+      const wrapEl = document.getElementById(`lessons-dates-table`);
+      if (countEl) countEl.textContent = `Усього заплановано дат: ${cls.lessons.length}`;
+      if (!wrapEl) return;
+
+      if (cls.lessons.length === 0) {
+        wrapEl.innerHTML = `<p class="helper-text">Жодного уроку в цьому діапазоні. Оберіть дні тижня або клікніть по датах у календарі.</p>`;
+        return;
+      }
+
+      const rows = cls.lessons.map(function (l, idx) {
+        return `
+          <tr>
+            <td class="label-mono" style="width: 48px;">${idx + 1}</td>
+            <td class="label-mono" style="width: 110px;">${formatUkDateFull(l.date)}</td>
+            <td>
+              <input type="text" class="input" style="width: 100%;" value="${escapeHtml(l.topic)}" placeholder="Тема уроку" onchange="updateLessonTopic('${escapeHtml(l.id)}', this.value)">
+            </td>
+            <td style="width: 56px; text-align: right;">
+              <button type="button" class="btn btn-danger-ghost btn-compact" title="Видалити дату" onclick="toggleCalendarDate('${escapeHtml(l.date)}')">
+                <i data-lucide="x" aria-hidden="true"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+
+      wrapEl.innerHTML = `
+        <div class="table-scroll">
+          <table class="journal-table">
+            <thead>
+              <tr>
+                <th>№</th>
+                <th>Дата</th>
+                <th>Тема уроку</th>
+                <th>Дія</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function updateLessonTopic(lessonId, topicVal) {
+      const cls = getActiveClass();
+      const target = cls.lessons.find(function (l) { return l.id === lessonId; });
+      if (target) {
+        target.topic = topicVal.trim();
+        persistState();
+      }
+    }
+
+    function toggleBulkTopicsBox() {
+      const box = document.getElementById(`bulk-topics-box`);
+      if (!box) return;
+      box.style.display = box.style.display === `none` ? `grid` : `none`;
+    }
+
+    function applyBulkTopics() {
+      const inp = document.getElementById(`bulk-topics-input`);
+      if (!inp) return;
+      const lines = inp.value.split(/\r?\n/).map(function (line) {
+        return line.replace(/^\s*\d+[.)\-\s]+/, ``).trim();
+      }).filter(Boolean);
+
+      if (lines.length === 0) {
+        showNotice(`Вставте хоча б одну тему уроку.`, `warning`);
+        return;
+      }
+
+      const cls = getActiveClass();
+      cls.lessons.forEach(function (l, i) {
+        if (lines[i]) l.topic = lines[i];
+      });
+      inp.value = ``;
+      toggleBulkTopicsBox();
+      persistState();
+      renderDatesView();
+      refreshIcons();
+      showNotice(`Оновлено тем уроків: ${Math.min(lines.length, cls.lessons.length)}.`, `success`);
+    }
+
+    /* =====================================================================
+       VIEW 3: STUDENTS & 1-CLICK WORD/EXCEL IMPORT
+    ===================================================================== */
+    function parseStudentNamesText(rawText) {
+      if (!rawText) return [];
+      return rawText
+        .split(/\r?\n/)
+        .map(function (line) {
+          // Handle Excel tab-separated columns: e.g. "1\tІваненко\tМарія" or "Іваненко\tМарія"
+          let cleaned = line.trim();
+          if (!cleaned) return ``;
+          if (cleaned.includes(`\t`)) {
+            const cols = cleaned.split(`\t`).map(function (c) { return c.trim(); }).filter(Boolean);
+            // Drop leading serial number column if pure digits
+            if (cols.length > 1 && /^\d+[.)]?$/.test(cols[0])) {
+              cols.shift();
+            }
+            cleaned = cols.join(` `);
+          }
+          // Strip leading Word numbering or bullet points
+          cleaned = cleaned.replace(/^\s*(?:\d+[.)\-:]|[•\-–*])\s+/, ``).trim();
+          // Collapse internal spaces
+          cleaned = cleaned.replace(/\s+/g, ` `);
+          return cleaned;
+        })
+        .filter(function (name) {
+          return name.length >= 2 && !/^(прізвище|піб|учень|ім.?я)$/i.test(name);
+        });
+    }
+
+    function previewImportedStudents() {
+      const inp = document.getElementById(`import-students-text`);
+      const out = document.getElementById(`import-preview-count`);
+      if (!inp || !out) return;
+      const parsed = parseStudentNamesText(inp.value);
+      out.textContent = parsed.length > 0
+        ? `Розпізнано учнів для імпорту: ${parsed.length} (${parsed.slice(0, 3).join(', ')}${parsed.length > 3 ? '…' : ''})`
+        : `Вставте текст, щоб побачити попередній перелік`;
+    }
+
+    function importStudentsOneClick(replaceExisting) {
+      const inp = document.getElementById(`import-students-text`);
+      if (!inp) return;
+      const names = parseStudentNamesText(inp.value);
+      if (names.length === 0) {
+        showNotice(`Не знайдено жодного прізвища. Вставте список з Word або Excel.`, `warning`);
+        return;
+      }
+
+      const cls = getActiveClass();
+      if (replaceExisting) {
+        cls.students = [];
+      }
+
+      const existingSet = new Set(cls.students.map(function (s) { return s.name.toLowerCase(); }));
+      let added = 0;
+      names.forEach(function (name, i) {
+        if (!existingSet.has(name.toLowerCase())) {
+          cls.students.push({
+            id: `st-${Date.now()}-${i}`,
+            name: name
+          });
+          existingSet.add(name.toLowerCase());
+          added += 1;
+        }
+      });
+
+      inp.value = ``;
+      previewImportedStudents();
+      persistState();
+      renderKpiStrip();
+      renderStudentsView();
+      refreshIcons();
+      showNotice(`Імпортовано учнів у 1 клік: ${added}.`, `success`);
+    }
+
+    async function pasteFromClipboardToStudents() {
+      const inp = document.getElementById(`import-students-text`);
+      if (!inp) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            inp.value = text;
+            previewImportedStudents();
+            showNotice(`Список вставлено з буфера обміну. Натисніть «Додати список у 1 клік».`, `success`);
+            return;
+          }
+        }
+      } catch (e) {
+        // Clipboard permission denied in sandboxed iframe
+      }
+      inp.focus();
+      showNotice(`Натисніть Ctrl+V (або «Вставити» на смартфоні) у текстове поле ліворуч.`, `warning`);
+    }
+
+    function addSingleStudent() {
+      const inp = document.getElementById(`single-student-name`);
+      const name = inp ? inp.value.trim() : ``;
+      if (!name) {
+        showNotice(`Введіть прізвище та ім’я учня.`, `warning`);
+        return;
+      }
+      const cls = getActiveClass();
+      cls.students.push({ id: `st-${Date.now()}`, name: name });
+      inp.value = ``;
+      persistState();
+      renderKpiStrip();
+      renderStudentsView();
+      refreshIcons();
+    }
+
+    function removeStudent(studentId) {
+      const cls = getActiveClass();
+      cls.students = cls.students.filter(function (s) { return s.id !== studentId; });
+      delete cls.grades[studentId];
+      delete cls.grGrades[studentId];
+      delete cls.grObservations[studentId];
+      persistState();
+      renderKpiStrip();
+      renderStudentsView();
+      refreshIcons();
+    }
+
+    function updateStudentName(studentId, newName) {
+      const cls = getActiveClass();
+      const st = cls.students.find(function (s) { return s.id === studentId; });
+      if (st && newName.trim()) {
+        st.name = newName.trim();
+        persistState();
+      }
+    }
+
+    function clearAllStudents(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Підтвердити очищення`;
+        btn.classList.add(`btn-danger-armed`);
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Очистити список`;
+            btn.classList.remove(`btn-danger-armed`);
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Очистити список`;
+      btn.classList.remove(`btn-danger-armed`);
+      const cls = getActiveClass();
+      cls.students = [];
+      cls.grades = {};
+      cls.grGrades = {};
+      cls.grObservations = {};
+      persistState();
+      renderKpiStrip();
+      renderStudentsView();
+      refreshIcons();
+    }
+
+    function renderStudentsView() {
+      const cls = getActiveClass();
+      const badge = document.getElementById(`students-count-badge`);
+      const box = document.getElementById(`students-list-container`);
+      if (badge) badge.textContent = String(cls.students.length);
+      if (!box) return;
+
+      if (cls.students.length === 0) {
+        box.innerHTML = `<p class="helper-text">Список учнів порожній. Вставте дані з Word або Excel у полі ліворуч.</p>`;
+        return;
+      }
+
+      const rows = cls.students.map(function (st, i) {
+        return `
+          <tr>
+            <td class="label-mono" style="width: 48px;">${i + 1}</td>
+            <td>
+              <input type="text" class="input" style="width: 100%;" value="${escapeHtml(st.name)}" onchange="updateStudentName('${escapeHtml(st.id)}', this.value)">
+            </td>
+            <td style="width: 56px; text-align: right;">
+              <button type="button" class="btn btn-danger-ghost btn-compact" title="Видалити учня" onclick="removeStudent('${escapeHtml(st.id)}')">
+                <i data-lucide="trash-2" aria-hidden="true"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+
+      box.innerHTML = `
+        <div class="table-scroll">
+          <table class="journal-table">
+            <thead>
+              <tr><th>№</th><th>Прізвище та ім’я</th><th>Дія</th></tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function loadSampleClassData() {
+      const cls = getActiveClass();
+      const scale = getScale(cls.grade);
+      const sampleNames = [
+        `Андрійчук Софія`,
+        `Бойко Максим`,
+        `Василенко Дарина`,
+        `Гнатюк Артем`,
+        `Дмитрук Поліна`,
+        `Коваленко Іван`,
+        `Мельник Катерина`,
+        `Савченко Тимофій`
+      ];
+      const sampleTopics = [
+        `Правила безпечної поведінки за ПК`,
+        `Інформація та її властивості`,
+        `Пристрої для роботи з даними`,
+        `Файли, папки та впорядкування`,
+        `Створення графічних зображень`,
+        `Алгоритми у нашому житті`,
+        `Безпечний пошук в інтернеті`,
+        `Мініпроєкт: цифрова листівка`
+      ];
+
+      cls.students = sampleNames.map(function (name, i) {
+        return { id: `demo-st-${i + 1}`, name: name };
+      });
+
+      if (cls.lessons.length === 0) {
+        cls.lessons = computeLessonsForConfig(cls.semesterConfig, []);
+      }
+      cls.lessons.forEach(function (l, idx) {
+        if (sampleTopics[idx]) l.topic = sampleTopics[idx];
+      });
+
+      const activeLessons = cls.lessons.slice(0, 6);
+      const patterns = [
+        [0, 0, 1, 0, 0, 1],
+        [1, 1, 2, 1, 1, 1],
+        [0, 1, 0, 0, 1, 0],
+        [2, 1, 2, 1, 2, 1],
+        [1, 0, 1, 1, 0, 1],
+        [2, 2, 3, 2, 2, 2],
+        [0, 0, 0, 1, 0, 0],
+        [1, 2, 1, 1, 2, 1]
+      ];
+
+      cls.grades = {};
+      cls.grGrades = {};
+      cls.students.forEach(function (st, sIdx) {
+        cls.grades[st.id] = {};
+        activeLessons.forEach(function (l, lIdx) {
+          const codeIdx = patterns[sIdx % patterns.length][lIdx % 6];
+          cls.grades[st.id][l.id] = scale[codeIdx].code;
+        });
+        cls.grGrades[st.id] = {};
+        appState.grList.forEach(function (gr, gIdx) {
+          const codeIdx = patterns[(sIdx + gIdx) % patterns.length][gIdx % 6];
+          cls.grGrades[st.id][gr.id] = scale[codeIdx].code;
+        });
+      });
+
+      persistState();
+      renderAll();
+      showNotice(`Тестовий клас (8 учнів, теми уроків та оцінки) завантажено.`, `success`);
+    }
+
+    /* =====================================================================
+       VIEW 4: ANALYTICS & EDITABLE GR
+    ===================================================================== */
+    function renderAnalyticsView() {
+      const cls = getActiveClass();
+      renderCharts(cls);
+      renderAnalyticsReportTable(cls);
+      renderGrCards();
+    }
+
+    function destroyCharts() {
+      [`gr`, `summary`, `students`].forEach(function (key) {
+        if (chartInstances[key]) {
+          chartInstances[key].destroy();
+          chartInstances[key] = null;
+        }
+      });
+    }
+
+    function renderCharts(cls) {
+      if (typeof window.Chart !== `function`) return;
+      destroyCharts();
+
+      const scale = getScale(cls.grade);
+      const fontFamily = getCssToken(`--font-label`) || `monospace`;
+      const colorText = getCssToken(`--on-surface`) || `#161616`;
+      const colorGrid = getCssToken(`--outline-variant`) || `#e0e0e0`;
+      const levelColors = {
+        4: getCssToken(`--positive`) || `#198038`,
+        3: getCssToken(`--data-1`) || `#0f62fe`,
+        2: getCssToken(`--warning`) || `#b28600`,
+        1: getCssToken(`--error`) || `#da1e28`
+      };
+
+      // 1. GR Breakdown Stacked Bar
+      const grCanvas = document.getElementById(`chart-gr-breakdown`);
+      if (grCanvas) {
+        const labels = appState.grList.map(function (g) { return g.code; });
+        const datasets = scale.map(function (s) {
+          return {
+            label: `${s.code} (${s.label})`,
+            backgroundColor: levelColors[s.weight],
+            data: appState.grList.map(function (gr) {
+              let cnt = 0;
+              cls.students.forEach(function (st) {
+                if (cls.grGrades[st.id] && cls.grGrades[st.id][gr.id] === s.code) cnt += 1;
+              });
+              return cnt;
+            })
+          };
+        });
+
+        chartInstances.gr = new window.Chart(grCanvas, {
+          type: `bar`,
+          data: { labels: labels, datasets: datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { stacked: true, ticks: { color: colorText, font: { family: fontFamily } }, grid: { display: false } },
+              y: { stacked: true, beginAtZero: true, ticks: { stepSize: 1, color: colorText, font: { family: fontFamily } }, grid: { color: colorGrid } }
+            },
+            plugins: {
+              legend: { position: `top`, labels: { color: colorText, boxWidth: 12 } }
+            }
+          }
+        });
+      }
+
+      // 2. Semester Summary Distribution Bar
+      const sumCanvas = document.getElementById(`chart-summary-dist`);
+      if (sumCanvas) {
+        const counts = {};
+        scale.forEach(function (s) { counts[s.code] = 0; });
+        cls.students.forEach(function (st) {
+          const stGrades = cls.grades[st.id] || {};
+          const vals = cls.lessons.map(function (l) { return stGrades[l.id]; }).filter(Boolean);
+          const sum = computeSummaryLevel(cls.grade, vals);
+          if (sum.code && counts[sum.code] !== undefined) counts[sum.code] += 1;
+        });
+
+        chartInstances.summary = new window.Chart(sumCanvas, {
+          type: `bar`,
+          data: {
+            labels: scale.map(function (s) { return `${s.code} — ${s.label}`; }),
+            datasets: [{
+              label: `Кількість учнів`,
+              data: scale.map(function (s) { return counts[s.code]; }),
+              backgroundColor: scale.map(function (s) { return levelColors[s.weight]; })
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { ticks: { color: colorText }, grid: { display: false } },
+              y: { beginAtZero: true, ticks: { stepSize: 1, color: colorText, font: { family: fontFamily } }, grid: { color: colorGrid } }
+            },
+            plugins: { legend: { display: false } }
+          }
+        });
+      }
+
+      // 3. Per-student profile horizontal bar
+      const stCanvas = document.getElementById(`chart-students-profile`);
+      const stWrap = document.getElementById(`chart-students-wrap`);
+      if (stCanvas && stWrap) {
+        const dynamicH = Math.max(320, cls.students.length * 34 + 80);
+        stWrap.style.minHeight = `${dynamicH}px`;
+        stWrap.style.height = `${dynamicH}px`;
+
+        const names = cls.students.map(function (s) { return s.name; });
+        const lessonAvgs = cls.students.map(function (st) {
+          const stGrades = cls.grades[st.id] || {};
+          const vals = cls.lessons.map(function (l) { return stGrades[l.id]; }).filter(Boolean);
+          return Number(computeSummaryLevel(cls.grade, vals).avg.toFixed(2));
+        });
+        const grAvgs = cls.students.map(function (st) {
+          const stGr = cls.grGrades[st.id] || {};
+          const vals = appState.grList.map(function (g) { return stGr[g.id]; }).filter(Boolean);
+          return Number(computeSummaryLevel(cls.grade, vals).avg.toFixed(2));
+        });
+
+        chartInstances.students = new window.Chart(stCanvas, {
+          type: `bar`,
+          data: {
+            labels: names,
+            datasets: [
+              {
+                label: `Поточні уроки (середнє 1–4)`,
+                data: lessonAvgs,
+                backgroundColor: getCssToken(`--data-1`) || `#0f62fe`
+              },
+              {
+                label: `Групи результатів ГР (середнє 1–4)`,
+                data: grAvgs,
+                backgroundColor: getCssToken(`--data-2`) || `#6929c4`
+              }
+            ]
+          },
+          options: {
+            indexAxis: `y`,
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { min: 0, max: 4, ticks: { stepSize: 1, color: colorText, font: { family: fontFamily } }, grid: { color: colorGrid } },
+              y: { ticks: { color: colorText }, grid: { display: false } }
+            },
+            plugins: {
+              legend: { position: `top`, labels: { color: colorText, boxWidth: 12 } }
+            }
+          }
+        });
+      }
+    }
+
+    function renderAnalyticsReportTable(cls) {
+      const box = document.getElementById(`analytics-report-table`);
+      if (!box) return;
+      if (cls.students.length === 0) {
+        box.innerHTML = `<p class="helper-text">Додайте учнів, щоб побачити детальний семестровий звіт.</p>`;
+        return;
+      }
+
+      const grCols = appState.grList.map(function (g) { return `<th>${escapeHtml(g.code)}</th>`; }).join(``);
+      const rows = cls.students.map(function (st, idx) {
+        const stGrades = cls.grades[st.id] || {};
+        const lVals = cls.lessons.map(function (l) { return stGrades[l.id]; }).filter(Boolean);
+        const lSum = computeSummaryLevel(cls.grade, lVals);
+
+        const stGr = cls.grGrades[st.id] || {};
+        const grCells = appState.grList.map(function (g) {
+          const code = stGr[g.id] || ``;
+          const m = getLevelMeta(cls.grade, code);
+          return `<td style="text-align:center;">${m ? `<span class="lvl-badge ${m.css}">${escapeHtml(code)}</span>` : '—'}</td>`;
+        }).join(``);
+
+        return `
+          <tr>
+            <td class="label-mono">${idx + 1}</td>
+            <td><strong>${escapeHtml(st.name)}</strong></td>
+            <td class="label-mono" style="text-align:center;">${lVals.length} / ${cls.lessons.length}</td>
+            ${grCells}
+            <td class="label-mono" style="text-align:center;">${lSum.count > 0 ? lSum.avg.toFixed(2) : '—'}</td>
+            <td style="text-align:center;">${lSum.code ? `<span class="lvl-badge ${lSum.css}">${escapeHtml(lSum.code)}</span>` : '—'}</td>
+          </tr>
+        `;
+      }).join(``);
+
+      box.innerHTML = `
+        <div class="table-scroll">
+          <table class="journal-table">
+            <thead>
+              <tr>
+                <th>№</th>
+                <th>Учень / Учениця</th>
+                <th>Оцінено уроків</th>
+                ${grCols}
+                <th>Сер. бал</th>
+                <th>Підсумок семестру</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderGrCards() {
+      const box = document.getElementById(`gr-cards-container`);
+      if (!box) return;
+
+      box.innerHTML = appState.grList.map(function (gr) {
+        const isEditing = uiState.editingGrId === gr.id;
+        if (isEditing) {
+          return `
+            <div class="layer" style="display: grid; gap: var(--space-sm);">
+              <div class="field">
+                <label for="edit-gr-code-${escapeHtml(gr.id)}">Код (наприклад, ГР 1)</label>
+                <input type="text" id="edit-gr-code-${escapeHtml(gr.id)}" class="input" value="${escapeHtml(gr.code)}">
+              </div>
+              <div class="field">
+                <label for="edit-gr-title-${escapeHtml(gr.id)}">Назва групи результатів</label>
+                <input type="text" id="edit-gr-title-${escapeHtml(gr.id)}" class="input" value="${escapeHtml(gr.title)}">
+              </div>
+              <div class="field">
+                <label for="edit-gr-desc-${escapeHtml(gr.id)}">Опис</label>
+                <textarea id="edit-gr-desc-${escapeHtml(gr.id)}" class="textarea" style="min-height:90px;">${escapeHtml(gr.desc)}</textarea>
+              </div>
+              <div class="header-actions">
+                <button type="button" class="btn btn-primary btn-compact" onclick="saveGrEdit('${escapeHtml(gr.id)}')">Зберегти</button>
+                <button type="button" class="btn btn-ghost btn-compact" onclick="cancelGrEdit()">Скасувати</button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="layer-bordered" style="display: grid; gap: var(--space-sm); align-content: space-between;">
+            <div style="display: grid; gap: var(--space-xs);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+                <span class="tag">${escapeHtml(gr.code)}</span>
+                <div class="header-actions">
+                  <button type="button" class="btn btn-ghost btn-compact" onclick="startGrEdit('${escapeHtml(gr.id)}')" title="Редагувати ГР">
+                    <i data-lucide="pencil" aria-hidden="true"></i>
+                  </button>
+                  ${appState.grList.length > 1 ? `
+                    <button type="button" class="btn btn-danger-ghost btn-compact" onclick="deleteGr('${escapeHtml(gr.id)}')" title="Видалити ГР">
+                      <i data-lucide="trash-2" aria-hidden="true"></i>
+                    </button>
+                  ` : ``}
+                </div>
+              </div>
+              <h4 class="sub-title">${escapeHtml(gr.title)}</h4>
+              <p class="helper-text">${escapeHtml(gr.desc)}</p>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function startGrEdit(grId) {
+      uiState.editingGrId = grId;
+      renderGrCards();
+      refreshIcons();
+    }
+
+    function cancelGrEdit() {
+      uiState.editingGrId = null;
+      renderGrCards();
+      refreshIcons();
+    }
+
+    function saveGrEdit(grId) {
+      const codeEl = document.getElementById(`edit-gr-code-${grId}`);
+      const titleEl = document.getElementById(`edit-gr-title-${grId}`);
+      const descEl = document.getElementById(`edit-gr-desc-${grId}`);
+      const target = appState.grList.find(function (g) { return g.id === grId; });
+      if (target && titleEl && descEl && codeEl) {
+        target.code = codeEl.value.trim() || target.code;
+        target.title = titleEl.value.trim() || target.title;
+        target.desc = descEl.value.trim();
+      }
+      uiState.editingGrId = null;
+      persistState();
+      renderAnalyticsView();
+      refreshIcons();
+    }
+
+    function addCustomGr() {
+      const nextNum = appState.grList.length + 1;
+      const newGr = {
+        id: `gr-${Date.now()}`,
+        code: `ГР ${nextNum}`,
+        title: `Додаткова група результатів ${nextNum}`,
+        desc: `Опис критерію оцінювання.`
+      };
+      appState.grList.push(newGr);
+      uiState.editingGrId = newGr.id;
+      persistState();
+      renderAnalyticsView();
+      refreshIcons();
+    }
+
+    function deleteGr(grId) {
+      appState.grList = appState.grList.filter(function (g) { return g.id !== grId; });
+      persistState();
+      renderAnalyticsView();
+      refreshIcons();
+    }
+
+    function resetGrDefaults(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Підтвердити відновлення`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Відновити типові ГР`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Відновити типові ГР`;
+      appState.grList = JSON.parse(JSON.stringify(DEFAULT_GR_LIST));
+      uiState.editingGrId = null;
+      persistState();
+      renderAnalyticsView();
+      refreshIcons();
+      showNotice(`Типові Групи Результатів (ГР 1–4) відновлено.`, `success`);
+    }
+
+    /* =====================================================================
+       VIEW 5: PRINT / PDF FORMATS
+    ===================================================================== */
+    function updateMetaField(field, val) {
+      appState.meta[field] = val;
+      persistState();
+      renderPrintPreview();
+    }
+
+    function renderPrintView() {
+      const cls = getActiveClass();
+      const schoolEl = document.getElementById(`print-school-name`);
+      const teacherEl = document.getElementById(`print-teacher-name`);
+      const stSel = document.getElementById(`print-student-select`);
+
+      if (schoolEl) schoolEl.value = appState.meta.schoolName || ``;
+      if (teacherEl) teacherEl.value = appState.meta.teacherName || ``;
+
+      if (stSel) {
+        const prev = stSel.value;
+        const opts = [`<option value="all">Усі учні класу (окрема сторінка на кожного)</option>`].concat(
+          cls.students.map(function (s, idx) {
+            return `<option value="${escapeHtml(s.id)}">${idx + 1}. ${escapeHtml(s.name)}</option>`;
+          })
+        );
+        stSel.innerHTML = opts.join(``);
+        if (prev && cls.students.some(function (s) { return s.id === prev; })) {
+          stSel.value = prev;
+        }
+      }
+
+      renderPrintPreview();
+    }
+
+    function renderPrintPreview() {
+      const fmtEl = document.getElementById(`print-format-select`);
+      const stWrap = document.getElementById(`print-student-picker-wrap`);
+      const sheet = document.getElementById(`print-sheet-area`);
+      if (!fmtEl || !sheet) return;
+
+      const fmt = fmtEl.value;
+      if (stWrap) stWrap.style.display = fmt === `student` ? `grid` : `none`;
+
+      const cls = getActiveClass();
+      const school = appState.meta.schoolName || `__________________________________`;
+      const teacher = appState.meta.teacherName || `__________________________`;
+      const scaleDesc = getScale(cls.grade).map(function (s) { return `${s.code} — ${s.label}`; }).join(`; `);
+
+      if (fmt === `summary`) {
+        renderSummaryPrintSheet(sheet, cls, school, teacher, scaleDesc);
+      } else if (fmt === `student`) {
+        renderStudentPrintSheet(sheet, cls, school, teacher, scaleDesc);
+      } else {
+        renderBlankPrintSheet(sheet, cls, school, teacher, scaleDesc);
+      }
+    }
+
+    function renderSummaryPrintSheet(sheet, cls, school, teacher, scaleDesc) {
+      const grHeaders = appState.grList.map(function (g) { return `<th>${escapeHtml(g.code)}</th>`; }).join(``);
+      const lessonHeaders = cls.lessons.slice(0, 14).map(function (l) {
+        return `<th style="text-align:center; font-size:0.7rem;">${formatUkDate(l.date)}</th>`;
+      }).join(``);
+
+      const rows = cls.students.map(function (st, idx) {
+        const stGrades = cls.grades[st.id] || {};
+        const lVals = cls.lessons.map(function (l) { return stGrades[l.id]; }).filter(Boolean);
+        const sum = computeSummaryLevel(cls.grade, lVals);
+        const lCells = cls.lessons.slice(0, 14).map(function (l) {
+          return `<td style="text-align:center;">${escapeHtml(stGrades[l.id] || '')}</td>`;
+        }).join(``);
+        const stGr = cls.grGrades[st.id] || {};
+        const grCells = appState.grList.map(function (g) {
+          return `<td style="text-align:center;">${escapeHtml(stGr[g.id] || '')}</td>`;
+        }).join(``);
+
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${escapeHtml(st.name)}</td>
+            ${lCells}
+            ${grCells}
+            <td style="text-align:center; font-weight:700;">${escapeHtml(sum.code || '—')}</td>
+          </tr>
+        `;
+      }).join(``);
+
+      sheet.innerHTML = `
+        <div class="print-header-grid">
+          <div>
+            <div class="label-mono">Зведена відомість класу (НУШ · Інформатика)</div>
+            <h2 class="section-title">Клас: ${escapeHtml(cls.name)} (${escapeHtml(cls.grade)} клас)</h2>
+            <div>Період: ${escapeHtml(cls.semesterName)}</div>
+          </div>
+          <div>
+            <div>Заклад: ${escapeHtml(school)}</div>
+            <div>Учитель: ${escapeHtml(teacher)}</div>
+            <div style="font-size:0.78rem;">Шкала: ${escapeHtml(scaleDesc)}</div>
+          </div>
+        </div>
+        <table class="print-table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Прізвище та ім’я</th>
+              ${lessonHeaders}
+              ${grHeaders}
+              <th>Підсумок</th>
+            </tr>
+          </thead>
+          <tbody>${rows || '<tr><td colspan="20">Немає учнів у класі</td></tr>'}</tbody>
+        </table>
+      `;
+    }
+
+    function renderStudentPrintSheet(sheet, cls, school, teacher, scaleDesc) {
+      const selEl = document.getElementById(`print-student-select`);
+      const selVal = selEl ? selEl.value : `all`;
+      const targetStudents = selVal === `all`
+        ? cls.students
+        : cls.students.filter(function (s) { return s.id === selVal; });
+
+      if (targetStudents.length === 0) {
+        sheet.innerHTML = `<p class="helper-text">Додайте учнів у класі, щоб сформувати індивідуальний зошит спостережень.</p>`;
+        return;
+      }
+
+      sheet.innerHTML = targetStudents.map(function (st) {
+        const stGrades = cls.grades[st.id] || {};
+        const lVals = cls.lessons.map(function (l) { return stGrades[l.id]; }).filter(Boolean);
+        const sum = computeSummaryLevel(cls.grade, lVals);
+        const stGr = cls.grGrades[st.id] || {};
+
+        const grRows = appState.grList.map(function (g) {
+          const code = stGr[g.id] || `—`;
+          const meta = getLevelMeta(cls.grade, stGr[g.id]);
+          return `
+            <tr>
+              <td><strong>${escapeHtml(g.code)}</strong></td>
+              <td>${escapeHtml(g.title)}</td>
+              <td style="text-align:center; font-weight:700;">${escapeHtml(code)} ${meta ? `(${escapeHtml(meta.label)})` : ``}</td>
+            </tr>
+          `;
+        }).join(``);
+
+        const lessonRows = cls.lessons.map(function (l, i) {
+          return `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${formatUkDateFull(l.date)}</td>
+              <td>${escapeHtml(l.topic || '—')}</td>
+              <td style="text-align:center; font-weight:700;">${escapeHtml(stGrades[l.id] || '—')}</td>
+            </tr>
+          `;
+        }).join(``);
+
+        return `
+          <div class="student-print-card">
+            <div class="print-header-grid">
+              <div>
+                <div class="label-mono">Зошит спостережень учня · НУШ Інформатика</div>
+                <h2 class="section-title">${escapeHtml(st.name)}</h2>
+                <div>Клас: ${escapeHtml(cls.name)} · ${escapeHtml(cls.semesterName)}</div>
+              </div>
+              <div>
+                <div>Заклад: ${escapeHtml(school)}</div>
+                <div>Учитель: ${escapeHtml(teacher)}</div>
+                <div><strong>Підсумковий рівень: ${escapeHtml(sum.code || '—')} ${sum.label ? `(${escapeHtml(sum.label)})` : ''}</strong></div>
+              </div>
+            </div>
+            <div style="font-size:0.78rem;">Оцінювальна шкала: ${escapeHtml(scaleDesc)}</div>
+
+            <table class="print-table">
+              <thead><tr><th>Код</th><th>Група результатів з інформатики</th><th>Досягнутий рівень</th></tr></thead>
+              <tbody>${grRows}</tbody>
+            </table>
+
+            <table class="print-table">
+              <thead><tr><th>№</th><th>Дата</th><th>Тема уроку</th><th>Рівень</th></tr></thead>
+              <tbody>${lessonRows}</tbody>
+            </table>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function renderBlankPrintSheet(sheet, cls, school, teacher, scaleDesc) {
+      const lessonHeaders = [];
+      for (let i = 0; i < 12; i++) {
+        const l = cls.lessons[i];
+        lessonHeaders.push(`<th style="text-align:center; width:44px; font-size:0.72rem;">${l ? formatUkDate(l.date) : '____'}</th>`);
+      }
+
+      const rowCount = Math.max(cls.students.length, 20);
+      const rows = [];
+      for (let i = 0; i < rowCount; i++) {
+        const st = cls.students[i];
+        const emptyCells = lessonHeaders.map(function () { return `<td>&nbsp;</td>`; }).join(``);
+        rows.push(`
+          <tr>
+            <td style="width:30px;">${i + 1}</td>
+            <td style="min-width:180px;">${st ? escapeHtml(st.name) : ''}</td>
+            ${emptyCells}
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+          </tr>
+        `);
+      }
+
+      sheet.innerHTML = `
+        <div class="print-header-grid">
+          <div>
+            <div class="label-mono">Чистий бланк спостережень НУШ · Інформатика</div>
+            <h2 class="section-title">Клас: ${escapeHtml(cls.name)} (${escapeHtml(cls.grade)} клас)</h2>
+            <div>Період: ${escapeHtml(cls.semesterName)}</div>
+          </div>
+          <div>
+            <div>Заклад: ${escapeHtml(school)}</div>
+            <div>Учитель: ${escapeHtml(teacher)}</div>
+            <div style="font-size:0.78rem;">Шкала: ${escapeHtml(scaleDesc)}</div>
+          </div>
+        </div>
+        <table class="print-table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Прізвище та ім’я</th>
+              ${lessonHeaders.join(``)}
+              <th>ГР1</th><th>ГР2</th><th>ГР3</th><th>ГР4</th><th>Підс.</th>
+            </tr>
+          </thead>
+          <tbody>${rows.join(``)}</tbody>
+        </table>
+      `;
+    }
+
+    function triggerPrintPdf() {
+      window.print();
+    }
+
+    function exportClassCsv() {
+      const cls = getActiveClass();
+      const header = [`№`, `Прізвище та ім’я`].concat(
+        cls.lessons.map(function (l) { return `${formatUkDate(l.date)} ${l.topic || ''}`.trim(); }),
+        appState.grList.map(function (g) { return g.code; }),
+        [`Підсумок семестру`]
+      );
+
+      const lines = [header.map(csvEscape).join(`;`)];
+      cls.students.forEach(function (st, i) {
+        const stGrades = cls.grades[st.id] || {};
+        const lVals = cls.lessons.map(function (l) { return stGrades[l.id]; }).filter(Boolean);
+        const sum = computeSummaryLevel(cls.grade, lVals);
+        const stGr = cls.grGrades[st.id] || {};
+        const row = [String(i + 1), st.name].concat(
+          cls.lessons.map(function (l) { return stGrades[l.id] || ``; }),
+          appState.grList.map(function (g) { return stGr[g.id] || ``; }),
+          [sum.code || ``]
+        );
+        lines.push(row.map(csvEscape).join(`;`));
+      });
+
+      const csvContent = `\uFEFF` + lines.join(`\r\n`);
+      const filename = `vidomist-${cls.name}-${toIsoLocal(new Date())}.csv`;
+      triggerSafeDownload(csvContent, `text/csv`, filename);
+      showNotice(`Файл відомості «${filename}» завантажено.`, `success`);
+    }
+
+    function csvEscape(val) {
+      const s = String(val || ``).replace(/"/g, `""`);
+      return `"${s}"`;
+    }
+
+    /* =====================================================================
+       VIEW 6: GOOGLE DRIVE BACKUP & LOCAL JSON EXPORT/IMPORT
+    ===================================================================== */
+    function renderBackupView() {
+      const statusEl = document.getElementById(`backup-last-date`);
+      if (statusEl) {
+        statusEl.textContent = appState.meta.lastBackupAt
+          ? `Останній бекап створено: ${appState.meta.lastBackupAt}`
+          : `Резервна копія ще не створювалася — натисніть кнопку нижче перед завершенням роботи.`;
+      }
+    }
+
+    function buildBackupFilename() {
+      const cls = getActiveClass();
+      return `zoshyt-nush-${cls.name}-${toIsoLocal(new Date())}.json`;
+    }
+
+    function triggerSafeDownload(content, contentType, filename) {
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: contentType,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        return;
+      }
+      const blob = new Blob([content], { type: `${contentType};charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    async function quickSaveToDrive() {
+      const jsonStr = JSON.stringify(appState, null, 2);
+      const filename = buildBackupFilename();
+      const nowLabel = new Date().toLocaleTimeString(`uk-UA`, { hour: `2-digit`, minute: `2-digit` });
+
+      appState.meta.lastBackupAt = `${formatUkDateFull(toIsoLocal(new Date()))} о ${nowLabel}`;
+      await persistState();
+      renderHeaderControls();
+      renderBackupView();
+
+      try {
+        if (navigator.share && navigator.canShare) {
+          const file = new File([jsonStr], filename, { type: `application/json` });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: `Зошит спостережень НУШ — резервна копія`,
+              text: `Збережіть файл у папку на Google Диску`,
+              files: [file]
+            });
+            showNotice(`Файл «${filename}» передано для збереження на Google Диск.`, `success`);
+            return;
+          }
+        }
+      } catch (err) {
+        // User cancelled share sheet or unsupported in sandbox; fall back to direct file download
+      }
+
+      triggerSafeDownload(jsonStr, `text/plain`, filename);
+      showNotice(`Резервну копію «${filename}» завантажено — збережіть її на Google Диск.`, `success`);
+    }
+
+    function downloadJsonBackup() {
+      const jsonStr = JSON.stringify(appState, null, 2);
+      const filename = buildBackupFilename();
+      const nowLabel = new Date().toLocaleTimeString(`uk-UA`, { hour: `2-digit`, minute: `2-digit` });
+      appState.meta.lastBackupAt = `${formatUkDateFull(toIsoLocal(new Date()))} о ${nowLabel}`;
+      persistState();
+      renderHeaderControls();
+      renderBackupView();
+      triggerSafeDownload(jsonStr, `text/plain`, filename);
+      showNotice(`Локальний файл «${filename}» збережено.`, `success`);
+    }
+
+    async function copyJsonBackup() {
+      const jsonStr = JSON.stringify(appState, null, 2);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(jsonStr);
+          showNotice(`JSON резервної копії скопійовано в буфер обміну.`, `success`);
+          return;
+        }
+      } catch (e) {
+        // Fallback if clipboard blocked
+      }
+      downloadJsonBackup();
+    }
+
+    function handleJsonFileSelected(input) {
+      const preview = document.getElementById(`json-import-preview`);
+      const summary = document.getElementById(`json-import-summary`);
+      const file = input && input.files ? input.files[0] : null;
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const parsed = JSON.parse(String(ev.target.result || `{}`));
+          if (!parsed || !Array.isArray(parsed.classes) || parsed.classes.length === 0) {
+            showNotice(`Файл не містить коректної структури Зошита спостережень НУШ.`, `error`);
+            return;
+          }
+          uiState.pendingImportData = normalizeImportedState(parsed);
+          const totalStudents = uiState.pendingImportData.classes.reduce(function (acc, c) {
+            return acc + (c.students ? c.students.length : 0);
+          }, 0);
+          if (summary) {
+            summary.textContent = `Файл «${file.name}»: класів — ${uiState.pendingImportData.classes.length}, усього учнів — ${totalStudents}.`;
+          }
+          if (preview) preview.style.display = `grid`;
+        } catch (err) {
+          showNotice(`Помилка читання JSON: перевірте, чи файл не пошкоджено.`, `error`);
+        }
+      };
+      reader.readAsText(file, `UTF-8`);
+    }
+
+    function confirmJsonRestore() {
+      if (!uiState.pendingImportData) return;
+      appState = uiState.pendingImportData;
+      uiState.pendingImportData = null;
+      uiState.selectedLessonId = null;
+      uiState.activeCell = null;
+
+      const preview = document.getElementById(`json-import-preview`);
+      const fileEl = document.getElementById(`json-import-file`);
+      if (preview) preview.style.display = `none`;
+      if (fileEl) fileEl.value = ``;
+
+      persistState();
+      renderAll();
+      showNotice(`Дані успішно відновлено з резервної копії!`, `success`);
+    }
+
+    function cancelJsonRestore() {
+      uiState.pendingImportData = null;
+      const preview = document.getElementById(`json-import-preview`);
+      const fileEl = document.getElementById(`json-import-file`);
+      if (preview) preview.style.display = `none`;
+      if (fileEl) fileEl.value = ``;
+    }
+
+    function deleteActiveClass(btn) {
+      if (appState.classes.length <= 1) {
+        showNotice(`Неможливо видалити єдиний клас у зошиті.`, `warning`);
+        return;
+      }
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Підтвердити видалення класу`;
+        btn.classList.add(`btn-danger-armed`);
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Видалити поточний клас`;
+            btn.classList.remove(`btn-danger-armed`);
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Видалити поточний клас`;
+      btn.classList.remove(`btn-danger-armed`);
+
+      appState.classes = appState.classes.filter(function (c) { return c.id !== appState.activeClassId; });
+      appState.activeClassId = appState.classes[0].id;
+      persistState();
+      renderAll();
+      showNotice(`Клас видалено.`, `success`);
+    }
+
+    function resetAllAppData(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Підтвердити повне скидання`;
+        btn.classList.add(`btn-danger-armed`);
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Скинути всі дані додатка`;
+            btn.classList.remove(`btn-danger-armed`);
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Скинути всі дані додатка`;
+      btn.classList.remove(`btn-danger-armed`);
+
+      appState = createInitialState();
+      uiState.selectedLessonId = null;
+      uiState.activeCell = null;
+      persistState();
+      renderAll();
+      showNotice(`Усі дані скинуто до початкового стану.`, `success`);
+    }
+
+    /* =====================================================================
+       RENDER ALL & INITIALIZATION
+    ===================================================================== */
+    function renderAll() {
+      renderHeaderControls();
+      renderKpiStrip();
+      if (uiState.activeTab === `journal`) renderJournalView();
+      if (uiState.activeTab === `dates`) renderDatesView();
+      if (uiState.activeTab === `students`) renderStudentsView();
+      if (uiState.activeTab === `analytics`) renderAnalyticsView();
+      if (uiState.activeTab === `print`) renderPrintView();
+      if (uiState.activeTab === `backup`) renderBackupView();
+      refreshIcons();
+    }
+
+    async function initApp() {
+      await loadPersistedState();
+
+      // Default to 1-tap mobile grading on smartphones or mobile client
+      const isMobileClient = window.notebookAppApi && window.notebookAppApi.clientType === `notebooklm-mobile`;
+      const isNarrow = window.innerWidth <= 760;
+      setJournalMode(isMobileClient || isNarrow ? `mobile` : `grid`);
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
